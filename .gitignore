@@ -29,3 +29,5 @@ sections/*_files
 /.quarto/
 *.html
 *_files/
+
+**/*.quarto_ipynb

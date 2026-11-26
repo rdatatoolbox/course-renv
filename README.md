@@ -6,7 +6,7 @@
   <br>
   An introduction to renv
   <br>
-  Dealing with R package versions 
+  Managing package dependencies in R projects 
   <br>
 </h1>
 
@@ -63,7 +63,10 @@
 
 ## Overview
 
-This repository contains files used to generate the online presentation [An introduction to renv](https://rdatatoolbox.github.io/course-renv) based on [Quarto](https://quarto.org/) and the [RevealJS](https://quarto.org/docs/presentations/revealjs/) framework.
+This repository contains files used to generate the online presentation 
+[An introduction to renv](https://rdatatoolbox.github.io/course-renv) based on 
+[Quarto](https://quarto.org/) and the 
+[RevealJS](https://quarto.org/docs/presentations/revealjs/) framework.
 
 
 ## Usage
@@ -82,7 +85,7 @@ To understand the file organisation of this repository, please read this [Wiki](
 
 ## Citation
 
-Casajus N (2025) _An introduction to `renv`: Create reproducible environments for R projects_. Online presentation available at <https://github.com/rdatatoolbox/course-renv/>.
+Casajus N (2026) _An introduction to `renv`: Managing package dependencies in R projects_. Online presentation available at <https://github.com/rdatatoolbox/course-renv/>.
 
 
 ## Contributing

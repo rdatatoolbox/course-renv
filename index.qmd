@@ -1,26 +1,649 @@
 ---
-from: markdown+emoji
-format:
-  revealjs:
-    logo: images/logo-affiliation.png
-    footer: "{{< fa brands github >}} &nbsp;[`rdatatoolbox/course-renv`](https://github.com/rdatatoolbox/course-renv) &nbsp; &bull; &nbsp; {{< fa brands creative-commons >}} {{< fa brands creative-commons-by >}} &nbsp;[`cc-by-4.0`](https://creativecommons.org/licenses/by/4.0/deed.en)"
-    smaller: true
-    auto-stretch: false
-    chalkboard: true
-    toc-depth: 1
-    theme: [default, "styles/main.scss"]
-engine: knitr
+format: academica-revealjs
+
+title: "An introduction to renv"
+subtitle: "Managing package dependencies in R projects"
+
+footer: >
+  {{< fa brands github >}} 
+  [`rdatatoolbox/course-renv`](https://github.com/rdatatoolbox/course-renv)
+  &nbsp; &bull; &nbsp;
+  {{< fa brands creative-commons >}} {{< fa brands creative-commons-by >}} 
+  [`CC BY 4.0`](https://creativecommons.org/licenses/by/4.0/deed.en)
+    
+image: "images/logo-title-slide.png"
+logo: "images/logo-affiliation.png"
+favicon: "images/favicon-32x32.png"
+
+lang: en
+date: today
+date-format: "MMMM YYYY"
+
+creators:
+  - name: "Nicolas Casajus"
+
+    position: "Senior data scientist"
+
+    socials:
+      email: "nicolas.casajus@fondationbiodiversite.fr"
+      website: "https://nicolascasajus.fr"
+      github: "https://github.com/ahasverus"
+      orcid: "0000-0002-5537-5294"
+      scholar: "https://scholar.google.fr/citations?user=n1swa1UAAAAJ"
+
+    affiliations:
+      - name: "FRB-CESAB"
+        url: "https://www.fondationbiodiversite.fr/en/about-the-foundation/le-cesab/"
 ---
 
-<!-- Insert section 'Title slide' -->
+# Introduction
 
-```{r}
-#| child: "sections/title-slide.qmd"
+## Context {.size-sm}
+
+- [x] Files organized using the **research compendium**
+
+- [x] Code modularized using **functions**
+
+- [x] Documentation as literate programming with **Quarto**
+
+- [x] Versions controlled with **git**
+
+- [x] Collaboration and sharing with **Codeberg** / **GitLab** / **GitHub**
+
+. . .
+
+These practices aim to make your **code** and **data** more reproducible.
+
+. . .
+
+[]{.vspace-sm}
+
+{{< fa circle-question size=sm >}}&nbsp; But what about the 
+**computational environment**? More specifically: 
+
+[]{.vspace-sm}
+
+::: {.width-75 .center .text-center .box-shadow style="padding-bottom: 0.5em;"}
+Are my {{< fa brands r-project size=sm >}} **package dependencies** reproducible?
+:::
+
+
+## What makes package management challenging? {.size-sm}
+
+- Packages evolve over time, with frequent **version updates**
+- **Code may break** when upgrading to a new major version
+- Packages come from **different repositories** (CRAN, GitHub, R-universe, etc.)
+- **Only one version** of a given package can be installed in a standard R library
+- Packages often depend on other packages, resulting in **complex dependency trees**
+
+. . .
+
+**Key questions**
+
+::: {.grid .g-gap-4 .text-center style="margin-top: 1.5em;"}
+
+::: {.g-col-4 .box-shadow}
+[{{< fa laptop size=xl >}}]{style="color: #0D657D;"}
+
+[**Portability**]{style="color: #0D657D;"}<br>
+[Will my project run on another computer?]{.size-sm}
+:::
+
+::: {.g-col-4 .box-shadow}
+[{{< fa rotate size=xl >}}]{style="color: #805A35;"}
+
+[**Long-term reproducibility**]{style="color: #805A35;"}<br>
+[Will my project still run in the future?]{.size-sm}
+:::
+
+::: {.g-col-4 .box-shadow}
+[{{< fa layer-group size=xl >}}]{style="color: #38664B;"}
+
+[**Isolation**]{style="color: #38664B;"}<br>
+[How can I manage different package versions across projects?]{.size-sm}
+:::
+
+:::
+
+
+## The renv package {.size-sm}
+
+::: {.grid}
+
+::: {.g-col-6}
+![](images/renv-screenshot.png){.box-shadow}
+:::
+
+::: {.g-col-6}
+
+::: {style="margin-top: 1.3em;"}
+```{.r}
+# Install 'renv' package ----
+pak::pak("renv")
+```
+:::
+
+[]{.vspace-xs}
+
+::: {.size-2xs}
+
+| Function         | Description                                         |
+|:-----------------|:----------------------------------------------------|
+| `init()`         | Initialize renv in a project                        |
+| `status()`       | Check lockfile–project library consistency          |
+| `snapshot()`     | Record current state of project library in lockfile |
+| `restore()`      | Restore project library from a lockfile             |
+| `install()`      | Install packages in the project library             |
+| `remove()`       | Remove packages from the project library            |
+| `deactivate()`   | Temporary deactivate renv for the project           |
+| `activate()`     | (Re)activate renv in the project                    |
+
+:::
+:::
+:::
+
+[For more information [{{< fa up-right-from-square size=xs >}}](https://rstudio.github.io/renv/)]{.size-sm}
+
+
+
+## Package vs. Library {.size-sm}
+
+::: {.grid .g-gap-4 .text-center style="margin-top: 1.5em;"}
+
+::: {.g-col-6 .box-shadow}
+[{{< fa cubes size=xl >}}]{style="color: #0D657D;"}
+
+[**Package**]{style="color: #0D657D;"}<br>
+[A structured collection of functions,<br>documentation, data, and tests]{.size-sm}
+:::
+
+::: {.g-col-6 .box-shadow .fragment}
+[{{< fa folder size=xl >}}]{style="color: #805A35;"}
+
+[**Library**]{style="color: #805A35;"}<br>
+[A directory where R packages<br>are installed and stored]{.size-sm}
+:::
+:::
+
+. . .
+
+[]{.vspace-2xs}
+
+{{< fa circle-chevron-right size=sm >}}&nbsp;
+**A package is what you install. A library is where you install it**
+
+. . .
+
+[]{.vspace-sm}
+
+::: {.width-75}
+```{.r}
+# Available libraries on Linux ----
+.libPaths()
+
+# [1] "/usr/lib64/R/library"
+# [2] "~/.local/bin/R/x86_64-redhat-linux-gnu-library/4.6"
+```
+:::
+
+. . .
+
+::: {.size-xs}
+- `/usr/lib64/R/library`: the **System** library for base packages
+- `~/.local/bin/R/x86_64-redhat-linux-gnu-library/4.6`: the **User** library for the package the user install
+:::
+
+## The R Library System {.size-sm}
+
+[]{.vspace-2xl}
+
+::: {.grid}
+
+::: {.g-col-6}
+![The {{< fa brands r-project size=sm >}} library system](images/library-1.png){.box-shadow}
+:::
+
+
+:::
+
+
+## The R Library System with renv {.size-sm}
+
+[]{.vspace-2xl}
+
+::: {.grid}
+
+::: {.g-col-6}
+![The {{< fa brands r-project size=sm >}} library system](images/library-1.png){.box-shadow}
+:::
+
+::: {.g-col-6}
+![The **`renv`** library system](images/library-2a.png){.box-shadow}
+:::
+
+:::
+
+
+## The R Library System with renv (global cache) {.size-sm}
+
+[]{.vspace-2xl}
+
+::: {.grid}
+
+::: {.g-col-6}
+![The {{< fa brands r-project size=sm >}} library system](images/library-1.png){.box-shadow}
+:::
+
+::: {.g-col-6}
+![The **`renv`** library system<br>(**global cache**)](images/library-2b.png){.box-shadow}
+:::
+
+:::
+
+# Using renv
+
+## Initializing renv in a project {.size-sm}
+
+1. **Initialize** `renv` in an **existing project**[^init] by running:
+
+::: {.width-33}
+```{.r}
+renv::init()
+```
+:::
+
+. . .
+
+[]{.vspace-xs}
+
+2. **Restart**: after initializing `renv`, you should see the following message:
+
+::: {.width-66 .box-shadow}
+
+```
+renv activated -- Please restart the R session.
+```
+:::
+
+. . .
+
+[]{.vspace-xs}
+
+3. **Verify**: after restarting your R session, you should see something similar to:
+
+::: {.width-66 .box-shadow}
+
+```
+R version 4.6.2 (2026-10-29) -- "Diversified Portfolio"
+
+...
+
+- Project '~/git/course-renv' loaded. [renv 1.3.1]
+```
+:::
+
+[^init]: You can also enable automatic `renv` initialization when creating a new project in Positron or RStudio.
+
+## What did renv create? {.size-sm}
+
+Additional files have been created by `renv`
+
+[]{.vspace-sm}
+
+::: {.width-33 .box-shadow}
+```
+.
+├── .Rprofile
+│
+├── renv/
+│   ├── .gitignore
+│   ├── activate.R
+│   ├── library/
+│   └── settings.dcf
+│
+└── renv.lock
+```
+:::
+
+[]{.vspace-sm}
+
+- **`.Rprofile`**: automatically activate `renv` when starting the session
+- **`renv/`**: contains project-specific **R package library** and `renv` settings
+- **`renv.lock`**: record of package versions and sources - a.k.a the **lockfile**
+
+
+## The Lockfile {.size-sm}
+
+The **`renv.lock`** is a **JSON** (JavaScript Object Notation) file that records 
+package metadata 
+
+::: {.grid .g-gap-4}
+
+::: {.g-col-6}
+Including:
+
+- Package name
+- Package version
+- Package source (e.g. repository)
+:::
+
+::: {.g-col-6 .size-sm .fragment}
+
+::: {style="margin-top: 1.3em;"}
+```{.json}
+{
+  "R": {
+    "Version": "4.6.2",
+    "Repositories": [
+      {
+        "Name": "CRAN",
+        "URL": "https://cloud.r-project.org"
+      }
+    ]
+  },
+  "Packages": {
+    "renv": {
+      "Package": "renv",
+      "Version": "1.3.1",
+      "Source": "Repository",
+      ...
+      "Imports": [
+        "utils"
+      ],
+      ...
+      "Repository": "CRAN"
+    },
+    ...
+  }
+}
+```
+:::
+:::
+:::
+
+
+
+## Keeping the R project in sync {.size-sm}
+
+
+`renv` ensures consistency between the project code, the installed packages, and the lockfile
+
+[]{.vspace-sm}
+
+::: {.grid}
+
+::: {.g-col-6}
+
+::: {style="margin-top: 1em;"}
+:::
+
+![](images/renv-states.png){fig-align='left' width=80%}
+
+:::
+
+::: {.g-col-6 .size-sm}
+. . .
+
+[1]{.bg-note style="border-radius: 50px;"} All packages **used** in the code should be **installed**
+
+[2]{.bg-note style="border-radius: 50px;"} All **installed packages** should be **used** in the code
+
+[]{.vspace-2xs}
+
+. . .
+
+[3]{.bg-note style="border-radius: 50px;"} All packages **used** in the code should be **recorded**
+
+[4]{.bg-note style="border-radius: 50px;"} All **recorded packages** should be **used** in the code
+
+[]{.vspace-2xs}
+
+. . .
+
+[5]{.bg-note style="border-radius: 50px;"} All **installed packages** should be **recorded**
+
+[6]{.bg-note style="border-radius: 50px;"} All **recorded packages** should be **installed**
+:::
+:::
+
+
+## renv::status() is your friend {.size-sm}
+
+Use the **`renv::status()`** function at any time to check inconsistencies between **lockfile**, **library** and **code**
+
+
+[]{.vspace-sm}
+
+::: {.grid .g-gap-4}
+
+::: {.g-col-6 .fragment}
+
+::: {.size-sm}
+```{.r}
+renv::status()
+
+# The following package(s) are used in this project,
+# but are not installed:
+#
+# - fs
 ```
 
+Package **used** but **not installed** in the project library
 
-<!-- Insert section 'Slides' -->
+:::
+:::
 
-```{r}
-#| child: "sections/main-slides.qmd"
+
+::: {.g-col-6 .fragment}
+
+::: {.size-sm}
+```{.r}
+renv::status()
+
+# The following package(s) are in an inconsistent state:
+# 
+# package   installed   recorded   used
+# fs        y           n          y 
 ```
+
+Package **used** and **installed** but **not recorded** in the lockfile
+
+:::
+:::
+
+
+::: {.g-col-6 .fragment}
+
+::: {.size-sm}
+```{.r}
+renv::status()
+
+# The following package(s) are in an inconsistent state:
+# 
+# package   installed   recorded   used
+# fs        y           y          n 
+```
+
+Package **not used** but **recorded** in the lockfile
+
+:::
+:::
+
+
+::: {.g-col-6 .fragment}
+
+::: {.size-sm}
+```{.r}
+renv::status()
+
+# No issues found -- the project is in a consistent
+# state. 
+#
+#
+```
+
+Nothing to do {{< fa champagne-glasses >}}
+
+:::
+:::
+
+:::
+
+
+## Installing packages {.size-sm}
+
+Use the **`renv::install()`** function to install packages in your project library
+
+. . .
+
+[]{.vspace-sm}
+
+
+::: {.grid}
+
+::: {.g-col-6}
+You can install:
+
+- the latest version of a package
+- a specific version of a package
+- a package from GitHub
+
+:::
+
+::: {.g-col-6}
+
+::: {style="margin-top: 1em;"}
+```{.r}
+# Install the latest version from CRAN ----
+renv::install("fs")
+
+# Install a specific version ----
+renv::install("fs@1.6.0")
+
+# Install the development version from GitHub ----
+renv::install("r-lib/fs")
+```
+
+:::
+:::
+:::
+
+. . .
+
+[]{.vspace-sm}
+
+You can also install **all required packages** (automatically detected by `renv`) in one command:
+
+::: {.width-66}
+```{.r}
+# Install (latest versions of) all required packages ----
+renv::install()
+```
+:::
+
+
+## Updating the lockfile {.size-sm}
+
+Use the **`renv::snapshot()`** function to update the lockfile (package metadata).
+
+[]{.vspace-sm}
+
+. . .
+
+::: {.width-66}
+```{.r}
+# Update the lockfile ----
+renv::snapshot()
+
+# The following package(s) will be updated in the lockfile:
+# 
+# # CRAN ----------------------------------------------------
+# - fs    [2.1.0 -> *]
+# - cli   [* -> 3.6.6]
+```
+:::
+
+[]{.vspace-sm}
+
+- **Remove** the `fs` package metadata from the lockfile
+- **Add** the `cli` package metadata to the lockfile
+
+
+
+# Collaborating with renv
+
+## Collaborating with renv {.size-sm}
+
+::: {.width-75 .center}
+
+::: {.callout-important}
+
+- Identify **one user** who will explicitly run **`renv::init()`** to initialize `renv` in the project
+- Check that the `renv/.gitignore` file contains the **`library/`** entry
+:::
+:::
+
+. . .
+
+[]{.vspace-2xs}
+
+- The user who initialized `renv` shares the project sources with the collaborators
+- When a collaborator first opens the project, `renv` should automatically bootstrap itself
+- The collaborator then runs **`renv::restore()`** to restore the project library locally
+
+. . .
+
+[]{.vspace-2xs}
+
+::: {.width-75 .center}
+
+::: {.callout-important}
+
+After running `git pull` each collaborator must run **`renv::restore()`** to 
+restore the project library locally if the lockfile has changed.
+:::
+:::
+
+[]{.vspace-2xs}
+
+[For more information [{{< fa up-right-from-square size=xs >}}](https://rstudio.github.io/renv/articles/collaborating.html)]{.size-sm}
+
+
+## Collaborative workflow
+
+[]{.vspace-md}
+
+![](images/renv-workflow.png){fig-align="center" width=50%}
+
+
+## Conflicts on the lockfile {.size-sm}
+
+
+::: {.grid}
+
+::: {.g-col-6}
+![](https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExa2R3M256MXRodHY2cWR2N2pwY3ZlNnpoODN2YzUzcnlueHMxNThpNCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/3o7TKEP6YngkCKFofC/giphy.gif)
+:::
+
+::: {.g-col-6}
+
+::: {style="margin-top: 6em;"}
+[Git conflicts]{.bg-tip} are likely to occur when two or more collaborators independently update the lockfile using **`renv::snapshot()`**
+:::
+:::
+
+:::
+
+. . .
+
+[]{.vspace-sm}
+
+{{< fa circle-info size=sm >}}&nbsp;
+**One solution:** use `renv` at the **end of the project** to freeze the package environment
+
+
+## Resources {.size-sm}
+
+- `renv` homepage [{{< fa up-right-from-square size=xs >}}](https://rstudio.github.io/renv/)
+- `renv` articles [{{< fa up-right-from-square size=xs >}}](https://rstudio.github.io/renv/articles/)
+- Collaborating with `renv` [{{< fa up-right-from-square size=xs >}}](https://rstudio.github.io/renv/articles/collaborating.html)
