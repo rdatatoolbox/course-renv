@@ -27,7 +27,10 @@ index_files/
 sections/*.html
 sections/*_files
 /.quarto/
-*.html
+
 *_files/
+
+*.html
+!_extensions/frbcesab/academica/_partials/*.html
 
 **/*.quarto_ipynb
