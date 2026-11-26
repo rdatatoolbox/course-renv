@@ -6,24 +6,28 @@
 <script src="index_files/libs/quarto-html/tippy.umd.min.js"></script>
 <link href="index_files/libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="index_files/libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="index_files/libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="index_files/libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <link href="index_files/libs/quarto-contrib/fontawesome6-0.1.0/all.css" rel="stylesheet">
-<link href="index_files/libs/quarto-contrib/fontawesome6-0.1.0/latex-fontsize.css" rel="stylesheet">
-<link href="index_files/libs/quarto-contrib/academicons-1.9.2/all.css" rel="stylesheet">
-<link href="index_files/libs/quarto-contrib/academicons-1.9.2/size.css" rel="stylesheet"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.8.26">
+<link href="index_files/libs/quarto-contrib/fontawesome6-0.1.0/latex-fontsize.css" rel="stylesheet"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.11.9">
 
-  <title>Introduction to renv</title>
+  <title>An introduction to renv</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="index_files/libs/revealjs/dist/reset.css">
   <link rel="stylesheet" href="index_files/libs/revealjs/dist/reveal.css">
   <style>
-    code{white-space: pre-wrap;}
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     ul.task-list{list-style: none;}
     ul.task-list li input[type="checkbox"] {
@@ -98,12 +102,10 @@
     code span.vs { color: #20794d; } /* VerbatimString */
     code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
   </style>
-  <link rel="stylesheet" href="index_files/libs/revealjs/dist/theme/quarto-4c002d4792efb27bc00208f841a08f18.css">
+  <link rel="stylesheet" href="index_files/libs/revealjs/dist/theme/quarto-a93ce253d539115854a710c1fe233b66.css">
   <link href="index_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="index_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="index_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
-  <link href="index_files/libs/revealjs/plugin/reveal-chalkboard/font-awesome/css/all.css" rel="stylesheet">
-  <link href="index_files/libs/revealjs/plugin/reveal-chalkboard/style.css" rel="stylesheet">
   <link href="index_files/libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
   <style type="text/css">
     .reveal div.sourceCode {
@@ -116,6 +118,7 @@
     }
     .reveal .slide:not(.center) {
       height: 100%;
+      overflow-y: auto;
     }
     .reveal .slide.scrollable {
       overflow-y: auto;
@@ -192,178 +195,169 @@
       margin-right: 0; 
     }
   </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
 </head>
 <body class="quarto-light">
   <div class="reveal">
     <div class="slides">
 
+<section id="" class="title-slide-custom">
 
-<section class="slide level2">
+  <div class="title-layout">
 
-<!-- Insert section 'Title slide' -->
-<div class="title-slide-container">
-<div class="title-slide-content">
-<div class="columns">
-<!-- Title slide logo --><div class="column logo" style="width:32%;">
-<p><img data-src="images/logo-title-slide.png"></p>
-</div><!-- Title slide content --><div class="column information" style="width:68%;">
-<div class="title">
-<p>An introduction to <code>renv</code></p>
-</div>
-<div class="subtitle">
-<p>Create reproducible environments for <i class="fa-brands fa-r-project" aria-label="r-project"></i> projects</p>
-</div>
-<div class="date">
-<p>December 2025</p>
-</div>
-<div class="columns authors">
-<div class="column author" style="width:32%;">
-<p>Nicolas Casajus<br> <a href="mailto:rdev.nc@gmail.com"><i class="fa-solid fa-envelope" aria-label="envelope"></i></a> <a href="https://nicolascasajus.fr"><i class="fa-solid fa-globe" aria-label="globe"></i></a> <a href="https://github.com/ahasverus"><i class="fa-brands fa-github" aria-label="github"></i></a> <a href="https://orcid.org/0000-0002-5537-5294"><i class="fa-brands fa-orcid" aria-label="orcid"></i></a> <a href="https://scholar.google.fr/citations?user=n1swa1UAAAAJ"><i class="ai  ai-google-scholar"></i></a></p>
-</div><!-- Second author --><div class="column author" style="width:32%;">
-<!--
-Author name<br/>
-[](mailto:author-email)
-[](author-website)
-[](author-github)
-[](author-orcid)
--->
-</div><!-- Third author --><div class="column author" style="width:32%;">
-<!--
-Author name<br/>
-[](mailto:author-email)
-[](author-website)
-[](author-github)
-[](author-orcid)
--->
-</div><!-- Close {.columns .authors} -->
-</div>
-<div class="columns affiliations">
-<div class="column affiliation" style="width:32%;">
-<p>Senior data scientist <br> <code><span class="citation" data-cites="FRB-CESAB">@FRB-CESAB</span></code> &nbsp; <a href="https://www.fondationbiodiversite.fr/en/about-the-foundation/le-cesab/"><i class="fa-solid fa-globe" aria-label="globe"></i></a> &nbsp; <a href="https://github.com/frbcesab"><i class="fa-brands fa-github" aria-label="github"></i></a></p>
-</div><!-- Second affiliation --><div class="column affiliation" style="width:32%;">
-<!--
- &nbsp;[Affiliation](affiliation-url)
--->
-</div><!-- Third affiliation --><div class="column affiliation" style="width:32%;">
-<!--
- &nbsp;[Affiliation](affiliation-url)
--->
-</div><!-- Close {.columns .affiliations} -->
-</div>
-<!-- Close {.column .information} -->
-</div><!-- Close {.columns} -->
-</div>
-<!-- Close {.title-slide-content} -->
-</div>
-<!-- Close {.title-slide-container} -->
-</div>
-<!-- Insert section 'Slides' -->
+    <!-- LEFT: LOGO -->
+    <div class="title-logo">
+      <img src="images/logo-title-slide.png" alt="Presentation logo">
+    </div>
+
+    <!-- RIGHT: CONTENT -->
+    <div class="title-content">
+
+      <header class="title-header">
+        <h1>An introduction to renv</h1>
+
+                <p class="title-subtitle">Managing package dependencies in R projects</p>
+              </header>
+
+      <div class="title-separator"></div>
+
+            <div class="title-date">
+        November 2026
+      </div>
+      
+      <!-- AUTHORS -->
+      <div class="title-authors">
+
+        
+        <div class="title-author">
+
+          <div class="author-name">
+            <span>Nicolas Casajus</span>
+
+                        <a class="author-orcid" href="https://orcid.org/0000-0002-5537-5294" target="_blank" rel="noopener noreferrer" aria-label="ORCID profile">
+              <img src="_extensions/frbcesab/academica/assets/orcid.svg" alt="ORCID">
+            </a>
+                      </div>
+
+          <!-- AUTHOR SOCIALS -->
+          <div class="author-socials">
+
+                        <a href="mailto:nicolas.casajus@fondationbiodiversite.fr" aria-label="Email">
+              <i class="fa-solid fa-envelope"></i>
+            </a>
+                        
+                        <a href="https://nicolascasajus.fr" aria-label="Website">
+              <i class="fa-solid fa-globe"></i>
+            </a>
+            
+                        <a href="https://github.com/ahasverus" aria-label="GitHub">
+              <i class="fa-brands fa-github"></i>
+            </a>
+            
+                        <a href="https://scholar.google.fr/citations?user=n1swa1UAAAAJ" aria-label="Google Scholar">
+              <i class="fa-brands fa-google-scholar"></i>
+            </a>
+            
+          </div>
+
+                    <div class="author-role">
+            Senior data scientist
+          </div>
+          
+          <!-- AFFILIATIONS -->
+          <div class="author-affiliations">
+
+                        <div class="author-affiliation">
+              <span>FRB-CESAB</span>
+              
+                            <a class="affiliation-website" href="https://www.fondationbiodiversite.fr/en/about-the-foundation/le-cesab/" target="_blank" rel="noopener noreferrer" aria-label="Affiliation website"><i class="fa-solid fa-up-right-from-square"></i>
+              </a>
+              
+            </div>
+            
+          </div>
+
+        </div>
+
+        
+      </div>
+
+    </div>
+
+  </div>
+
 </section>
-<section id="context" class="slide level2">
+<section>
+<section id="introduction" class="title-slide slide level1 center">
+<h1>Introduction</h1>
+
+</section>
+<section id="context" class="slide level2 size-sm">
 <h2>Context</h2>
-<p><i class="fa-solid fa-check" aria-label="check"></i>&nbsp; <strong><code>Research compendium</code></strong> for file organization</p>
-<div class="fragment">
-<p><i class="fa-solid fa-check" aria-label="check"></i>&nbsp; Writing <strong><code>functions</code></strong> for code optimization</p>
-</div>
-<div class="fragment">
-<p><i class="fa-solid fa-check" aria-label="check"></i>&nbsp; <strong><code>Quarto</code></strong> (or <strong><code>RMarkdown</code></strong>) for literate programming</p>
-</div>
-<div class="fragment">
-<p><i class="fa-solid fa-check" aria-label="check"></i>&nbsp; <strong><code>git</code></strong> for version control</p>
-</div>
-<div class="fragment">
-<p><i class="fa-solid fa-check" aria-label="check"></i>&nbsp; <strong><code>GitHub</code></strong> for sharing &amp; collaboration</p>
-<p><br></p>
-</div>
-<div class="fragment">
-<p>These tools aim to make your <strong>code and data</strong> more reproducible.</p>
-<p><br></p>
-</div>
-<div class="fragment">
-<p><i class="fa-solid fa-circle-right" aria-label="circle-right"></i> &nbsp;What about the <strong>computational environment</strong>?</p>
-</div>
-<div class="fragment">
-<div class="columns">
-<div class="column" style="width:3%;">
-
-</div><div class="column" style="width:97%;">
-<ul>
-<li><i class="fa-brands fa-r-project" aria-label="r-project"></i> &nbsp;packages (and their versions)</li>
-<li><i class="fa-brands fa-r-project" aria-label="r-project"></i> &nbsp;version</li>
-<li>Software and system libraries</li>
-<li>Operating system</li>
+<ul class="task-list">
+<li><p><label><input type="checkbox" checked="">Files organized using the <strong>research compendium</strong></label></p></li>
+<li><p><label><input type="checkbox" checked="">Code modularized using <strong>functions</strong></label></p></li>
+<li><p><label><input type="checkbox" checked="">Documentation as literate programming with <strong>Quarto</strong></label></p></li>
+<li><p><label><input type="checkbox" checked="">Versions controlled with <strong>git</strong></label></p></li>
+<li><p><label><input type="checkbox" checked="">Collaboration and sharing with <strong>Codeberg</strong> / <strong>GitLab</strong> / <strong>GitHub</strong></label></p></li>
 </ul>
-</div></div>
+<div class="fragment">
+<p>These practices aim to make your <strong>code</strong> and <strong>data</strong> more reproducible.</p>
+</div>
+<div class="fragment">
+<p><span class="vspace-sm"></span></p>
+<p><i class="fa-solid fa-circle-question fa-sm" aria-label="circle-question"></i>&nbsp; But what about the <strong>computational environment</strong>? More specifically:</p>
+<p><span class="vspace-sm"></span></p>
+<div class="width-75 center text-center box-shadow" style="padding-bottom: 0.5em;">
+<p>Are my <i class="fa-brands fa-r-project fa-sm" aria-label="r-project"></i> <strong>package dependencies</strong> reproducible?</p>
+</div>
 </div>
 </section>
-<section id="context-1" class="slide level2">
-<h2>Context</h2>
-<p><i class="fa-solid fa-check" aria-label="check"></i>&nbsp; <strong><code>Research compendium</code></strong> for file organization</p>
-<p><i class="fa-solid fa-check" aria-label="check"></i>&nbsp; Writing <strong><code>functions</code></strong> for code optimization</p>
-<p><i class="fa-solid fa-check" aria-label="check"></i>&nbsp; <strong><code>Quarto</code></strong> (or <strong><code>RMarkdown</code></strong>) for literate programming</p>
-<p><i class="fa-solid fa-check" aria-label="check"></i>&nbsp; <strong><code>git</code></strong> for version control</p>
-<p><i class="fa-solid fa-check" aria-label="check"></i>&nbsp; <strong><code>GitHub</code></strong> for sharing &amp; collaboration</p>
-<p><br></p>
-<p>These tools aim to make your <strong>code and data</strong> more reproducible.</p>
-<p><br></p>
-<p><i class="fa-solid fa-circle-right" aria-label="circle-right"></i> &nbsp;What about the <strong>computational environment</strong>?</p>
-<div class="columns">
-<div class="column" style="width:3%;">
-
-</div><div class="column" style="width:97%;">
+<section id="what-makes-package-management-challenging" class="slide level2 size-sm">
+<h2>What makes package management challenging?</h2>
 <ul>
-<li><i class="fa-brands fa-r-project" aria-label="r-project"></i> &nbsp;packages (and their versions)</li>
-<li><span class="gray"><del><i class="fa-brands fa-r-project" aria-label="r-project"></i> &nbsp;version</del></span></li>
-<li><span class="gray"><del>Software and system libraries</del></span></li>
-<li><span class="gray"><del>Operating system</del></span></li>
-</ul>
-</div></div>
-</section>
-<section id="what-is-the-issue-with-packages" class="slide level2">
-<h2>What is the issue with packages?</h2>
-<ul>
-<li>Packages rapidly <strong>change over time</strong> (versions)</li>
-<li><strong>Code breaks</strong> between major versions</li>
-<li>Accessible from <strong>different repositories</strong> (CRAN, GitHub, R Universe, etc.)</li>
-<li>Only <strong>one version</strong> of a package can be <strong>installed</strong></li>
-<li>A package can have <strong>many dependencies</strong></li>
+<li>Packages evolve over time, with frequent <strong>version updates</strong></li>
+<li><strong>Code may break</strong> when upgrading to a new major version</li>
+<li>Packages come from <strong>different repositories</strong> (CRAN, GitHub, R-universe, etc.)</li>
+<li><strong>Only one version</strong> of a given package can be installed in a standard R library</li>
+<li>Packages often depend on other packages, resulting in <strong>complex dependency trees</strong></li>
 </ul>
 <div class="fragment">
-<p><br></p>
-<p><strong><code>Questions</code></strong></p>
-<ul>
-<li>Will my project work on <strong>another laptop</strong>?</li>
-<li>Will my project work <strong>in the future</strong>?</li>
-<li><em>Bonus:</em> How to deal with projects requiring <strong>different versions</strong> of a same package?</li>
-</ul>
+<p><strong>Key questions</strong></p>
+<div class="grid g-gap-4 text-center" style="margin-top: 1.5em;">
+<div class="g-col-4 box-shadow">
+<p><span style="color: #0D657D;"><i class="fa-solid fa-laptop fa-xl" aria-label="laptop"></i></span></p>
+<p><span style="color: #0D657D;"><strong>Portability</strong></span><br> <span class="size-sm">Will my project run on another computer?</span></p>
 </div>
-<div class="fragment">
-<p><br></p>
-<p><i class="fa-solid fa-circle-right" aria-label="circle-right"></i> &nbsp;We have to specify, the required <strong>packages</strong>, their <strong>versions</strong>, and the <strong>repositories</strong> in which they are accessible!</p>
+<div class="g-col-4 box-shadow">
+<p><span style="color: #805A35;"><i class="fa-solid fa-rotate fa-xl" aria-label="rotate"></i></span></p>
+<p><span style="color: #805A35;"><strong>Long-term reproducibility</strong></span><br> <span class="size-sm">Will my project still run in the future?</span></p>
+</div>
+<div class="g-col-4 box-shadow">
+<p><span style="color: #38664B;"><i class="fa-solid fa-layer-group fa-xl" aria-label="layer-group"></i></span></p>
+<p><span style="color: #38664B;"><strong>Isolation</strong></span><br> <span class="size-sm">How can I manage different package versions across projects?</span></p>
+</div>
+</div>
 </div>
 </section>
-<section id="the-renv-package" class="slide level2">
-<h2>The <code>renv</code> package</h2>
-<div class="columns">
-<div class="column" style="width:50%;">
-<p><img data-src="images/renv-screenshot.png"></p>
-<p><br></p>
-<div class="small">
-<p>Available at: <a href="https://rstudio.github.io/renv/" class="uri">https://rstudio.github.io/renv/</a></p>
+<section id="the-renv-package" class="slide level2 size-sm">
+<h2>The renv package</h2>
+<div class="grid">
+<div class="g-col-6">
+<p><img data-src="images/renv-screenshot.png" class="box-shadow"></p>
 </div>
-</div><div class="column" style="width:50%;">
-<p><br></p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href=""></a><span class="co"># Install 'renv' package ----</span></span>
-<span id="cb1-2"><a href=""></a><span class="fu">install.packages</span>(<span class="st">"renv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="g-col-6">
+<div style="margin-top: 1.3em;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="" aria-label="1"></a><span class="co"># Install 'renv' package ----</span></span>
+<span id="cb1-2"><a href="" aria-label="2"></a>pak<span class="sc">::</span><span class="fu">pak</span>(<span class="st">"renv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><br></p>
-<div class="small">
+<p><span class="vspace-xs"></span></p>
+<div class="size-2xs">
 <table class="caption-top">
-<caption>Table: Main functions of <code>renv</code></caption>
 <colgroup>
-<col style="width: 22%">
-<col style="width: 77%">
+<col style="width: 25%">
+<col style="width: 74%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -374,15 +368,15 @@ Author name<br/>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;"><code>init()</code></td>
-<td style="text-align: left;">Initialize <code>renv</code> in a project</td>
+<td style="text-align: left;">Initialize renv in a project</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>status()</code></td>
-<td style="text-align: left;">Check consistencies between lockfile &amp; project library</td>
+<td style="text-align: left;">Check lockfile–project library consistency</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>snapshot()</code></td>
-<td style="text-align: left;">Record current state of the project library in the lockfile</td>
+<td style="text-align: left;">Record current state of project library in lockfile</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>restore()</code></td>
@@ -398,219 +392,153 @@ Author name<br/>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>deactivate()</code></td>
-<td style="text-align: left;">Temporary deactivate <code>renv</code> for the project</td>
+<td style="text-align: left;">Temporary deactivate renv for the project</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>activate()</code></td>
-<td style="text-align: left;">(Re)activate <code>renv</code> in the project</td>
+<td style="text-align: left;">(Re)activate renv in the project</td>
 </tr>
 </tbody>
 </table>
 </div>
-</div></div>
+</div>
+</div>
+<p><span class="size-sm">For more information <a href="https://rstudio.github.io/renv/"><i class="fa-solid fa-up-right-from-square fa-xs" aria-label="up-right-from-square"></i></a></span></p>
 </section>
-<section id="library-vs.-package" class="slide level2">
-<h2>Library vs.&nbsp;package</h2>
-<p><strong><code>PACKAGE</code></strong></p>
-<div class="columns">
-<div class="column" style="width:5%;">
-
-</div><div class="column" style="width:95%;">
-<p>A well-structured collection of <strong>functions</strong>, <strong>documentation</strong>, <strong>data</strong>, and <strong>tests</strong>.</p>
-</div></div>
-<p><br></p>
-<p><strong><code>LIBRARY</code></strong></p>
-<div class="columns">
-<div class="column" style="width:5%;">
-
-</div><div class="column" style="width:95%;">
-<p>A <strong>directory</strong> in which packages will be installed.</p>
-</div></div>
+<section id="package-vs.-library" class="slide level2 size-sm">
+<h2>Package vs.&nbsp;Library</h2>
+<div class="grid g-gap-4 text-center" style="margin-top: 1.5em;">
+<div class="g-col-6 box-shadow">
+<p><span style="color: #0D657D;"><i class="fa-solid fa-cubes fa-xl" aria-label="cubes"></i></span></p>
+<p><span style="color: #0D657D;"><strong>Package</strong></span><br> <span class="size-sm">A structured collection of functions,<br>documentation, data, and tests</span></p>
+</div>
+<div class="g-col-6 box-shadow fragment">
+<p><span style="color: #805A35;"><i class="fa-solid fa-folder fa-xl" aria-label="folder"></i></span></p>
+<p><span style="color: #805A35;"><strong>Library</strong></span><br> <span class="size-sm">A directory where R packages<br>are installed and stored</span></p>
+</div>
+</div>
 <div class="fragment">
-<p><br></p>
-<div class="columns">
-<div class="column" style="width:50%;">
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href=""></a><span class="co"># Available libraries ----</span></span>
-<span id="cb2-2"><a href=""></a><span class="fu">.libPaths</span>()</span>
-<span id="cb2-3"><a href=""></a></span>
-<span id="cb2-4"><a href=""></a><span class="co"># [1] "~/.local/bin/R/x86_64-redhat-linux-gnu-library/4.5"</span></span>
-<span id="cb2-5"><a href=""></a><span class="co"># [2] "/usr/lib64/R/library"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><span class="vspace-2xs"></span></p>
+<p><i class="fa-solid fa-circle-chevron-right fa-sm" aria-label="circle-chevron-right"></i>&nbsp; <strong>A package is what you install. A library is where you install it</strong></p>
 </div>
-<p><br></p>
-<div class="small">
-<p><strong><code>[1]</code></strong> is the <strong>User</strong> library<br> <strong><code>[2]</code></strong> is the <strong>System</strong> library</p>
+<div class="fragment">
+<p><span class="vspace-sm"></span></p>
+<div class="width-75">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="" aria-label="1"></a><span class="co"># Available libraries on Linux ----</span></span>
+<span id="cb2-2"><a href="" aria-label="2"></a><span class="fu">.libPaths</span>()</span>
+<span id="cb2-3"><a href="" aria-label="3"></a></span>
+<span id="cb2-4"><a href="" aria-label="4"></a><span class="co"># [1] "/usr/lib64/R/library"</span></span>
+<span id="cb2-5"><a href="" aria-label="5"></a><span class="co"># [2] "~/.local/bin/R/x86_64-redhat-linux-gnu-library/4.6"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-</div><div class="column" style="width:50%;">
-
-</div></div>
 </div>
-</section>
-<section id="library-vs.-package-1" class="slide level2">
-<h2>Library vs.&nbsp;package</h2>
-<p><strong><code>PACKAGE</code></strong></p>
-<div class="columns">
-<div class="column" style="width:5%;">
-
-</div><div class="column" style="width:95%;">
-<p>A well-structured collection of <strong>functions</strong>, <strong>documentation</strong>, <strong>data</strong>, and <strong>tests</strong>.</p>
-</div></div>
-<p><br></p>
-<p><strong><code>LIBRARY</code></strong></p>
-<div class="columns">
-<div class="column" style="width:5%;">
-
-</div><div class="column" style="width:95%;">
-<p>A <strong>directory</strong> in which packages will be installed.</p>
-</div></div>
-<p><br></p>
-<div class="columns">
-<div class="column" style="width:50%;">
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href=""></a><span class="co"># Available libraries ----</span></span>
-<span id="cb3-2"><a href=""></a><span class="fu">.libPaths</span>()</span>
-<span id="cb3-3"><a href=""></a></span>
-<span id="cb3-4"><a href=""></a><span class="co"># [1] "~/.local/bin/R/x86_64-redhat-linux-gnu-library/4.5"</span></span>
-<span id="cb3-5"><a href=""></a><span class="co"># [2] "/usr/lib64/R/library"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p><br></p>
-<div class="small">
-<p><strong><code>[1]</code></strong> is the <strong>User</strong> library<br> <strong><code>[2]</code></strong> is the <strong>System</strong> library</p>
-</div>
-</div><div class="column" style="width:50%;">
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href=""></a><span class="co"># Locate core package ----</span></span>
-<span id="cb4-2"><a href=""></a><span class="fu">find.package</span>(<span class="st">"utils"</span>)</span>
-<span id="cb4-3"><a href=""></a></span>
-<span id="cb4-4"><a href=""></a><span class="co"># [1] "/usr/lib64/R/library/utils"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</div></div>
-</section>
-<section id="library-vs.-package-2" class="slide level2">
-<h2>Library vs.&nbsp;package</h2>
-<p><strong><code>PACKAGE</code></strong></p>
-<div class="columns">
-<div class="column" style="width:5%;">
-
-</div><div class="column" style="width:95%;">
-<p>A well-structured collection of <strong>functions</strong>, <strong>documentation</strong>, <strong>data</strong>, and <strong>tests</strong>.</p>
-</div></div>
-<p><br></p>
-<p><strong><code>LIBRARY</code></strong></p>
-<div class="columns">
-<div class="column" style="width:5%;">
-
-</div><div class="column" style="width:95%;">
-<p>A <strong>directory</strong> in which packages will be installed.</p>
-</div></div>
-<p><br></p>
-<div class="columns">
-<div class="column" style="width:50%;">
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href=""></a><span class="co"># Available libraries ----</span></span>
-<span id="cb5-2"><a href=""></a><span class="fu">.libPaths</span>()</span>
-<span id="cb5-3"><a href=""></a></span>
-<span id="cb5-4"><a href=""></a><span class="co"># [1] "~/.local/bin/R/x86_64-redhat-linux-gnu-library/4.5"</span></span>
-<span id="cb5-5"><a href=""></a><span class="co"># [2] "/usr/lib64/R/library"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p><br></p>
-<div class="small">
-<p><strong><code>[1]</code></strong> is the <strong>User</strong> library<br> <strong><code>[2]</code></strong> is the <strong>System</strong> library</p>
-</div>
-</div><div class="column" style="width:50%;">
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href=""></a><span class="co"># Locate core package ----</span></span>
-<span id="cb6-2"><a href=""></a><span class="fu">find.package</span>(<span class="st">"utils"</span>)</span>
-<span id="cb6-3"><a href=""></a></span>
-<span id="cb6-4"><a href=""></a><span class="co"># [1] "/usr/lib64/R/library/utils"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p><br></p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href=""></a><span class="co"># Locate other package ----</span></span>
-<span id="cb7-2"><a href=""></a><span class="fu">find.package</span>(<span class="st">"dplyr"</span>)</span>
-<span id="cb7-3"><a href=""></a></span>
-<span id="cb7-4"><a href=""></a><span class="co"># [1] "~/.local/bin/R/x86_64-redhat-linux-gnu-library/4.5/dplyr"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</div></div>
-</section>
-<section id="library-system" class="slide level2">
-<h2>Library system</h2>
-<div class="columns">
-<div class="column" style="width:50%;">
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="images/library-1.png"></p>
-<figcaption>Default <i class="fa-brands fa-r-project" aria-label="r-project"></i> &nbsp;behaviour</figcaption>
-</figure>
-</div>
-</div><div class="column" style="width:50%;">
-
-</div></div>
-</section>
-<section id="library-system-1" class="slide level2">
-<h2>Library system</h2>
-<div class="columns">
-<div class="column" style="width:50%;">
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="images/library-1.png"></p>
-<figcaption>Default <i class="fa-brands fa-r-project" aria-label="r-project"></i> &nbsp;behaviour</figcaption>
-</figure>
-</div>
-</div><div class="column" style="width:50%;">
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="images/library-2a.png"></p>
-<figcaption>Library system with <code>renv</code></figcaption>
-</figure>
-</div>
-</div></div>
-</section>
-<section id="library-system-2" class="slide level2">
-<h2>Library system</h2>
-<div class="columns">
-<div class="column" style="width:50%;">
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="images/library-1.png"></p>
-<figcaption>Default <i class="fa-brands fa-r-project" aria-label="r-project"></i> &nbsp;behaviour</figcaption>
-</figure>
-</div>
-</div><div class="column" style="width:50%;">
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="images/library-2b.png"></p>
-<figcaption>Library system with <code>renv</code></figcaption>
-</figure>
-</div>
-</div></div>
-</section>
-<section id="initialize-renv-in-a-project" class="slide level2">
-<h2>Initialize <code>renv</code> in a project</h2>
+<div class="fragment">
+<div class="size-xs">
 <ul>
-<li><strong><code>renv::init()</code></strong> to intialize <code>renv</code> in an <strong>existing</strong> project</li>
+<li><code>/usr/lib64/R/library</code>: the <strong>System</strong> library for base packages</li>
+<li><code>~/.local/bin/R/x86_64-redhat-linux-gnu-library/4.6</code>: the <strong>User</strong> library for the package the user install</li>
 </ul>
-<p><br></p>
-<pre><code>R version 4.5.2 (2025-10-31) -- "[Not] Part in a Rumble"
-Copyright (C) 2025 The R Foundation for Statistical Computing
-Platform: x86_64-redhat-linux-gnu
-
-- Project '~/Documents/myproject' loaded. [renv 1.1.5]
-&gt;</code></pre>
-<div class="fragment">
-<div class="columns">
-<div class="column" style="width:60%;">
-
-</div><div class="column" style="width:40%;">
-<p>Alternatively, for a <strong>new</strong> project with <code>Positron</code>:</p>
-<p><img data-src="images/positron-renv.png" style="width:100.0%"></p>
-</div></div>
+</div>
 </div>
 </section>
-<section id="what-happened" class="slide level2">
-<h2>What happened?</h2>
-<div class="columns">
-<div class="column" style="width:50%;">
+<section id="the-r-library-system" class="slide level2 size-sm">
+<h2>The R Library System</h2>
+<p><span class="vspace-2xl"></span></p>
+<div class="grid">
+<div class="g-col-6">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/library-1.png" class="box-shadow"></p>
+<figcaption>The <i class="fa-brands fa-r-project fa-sm" aria-label="r-project"></i> library system</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="the-r-library-system-with-renv" class="slide level2 size-sm">
+<h2>The R Library System with renv</h2>
+<p><span class="vspace-2xl"></span></p>
+<div class="grid">
+<div class="g-col-6">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/library-1.png" class="box-shadow"></p>
+<figcaption>The <i class="fa-brands fa-r-project fa-sm" aria-label="r-project"></i> library system</figcaption>
+</figure>
+</div>
+</div>
+<div class="g-col-6">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/library-2a.png" class="box-shadow"></p>
+<figcaption>The <strong><code>renv</code></strong> library system</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="the-r-library-system-with-renv-global-cache" class="slide level2 size-sm">
+<h2>The R Library System with renv (global cache)</h2>
+<p><span class="vspace-2xl"></span></p>
+<div class="grid">
+<div class="g-col-6">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/library-1.png" class="box-shadow"></p>
+<figcaption>The <i class="fa-brands fa-r-project fa-sm" aria-label="r-project"></i> library system</figcaption>
+</figure>
+</div>
+</div>
+<div class="g-col-6">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/library-2b.png" class="box-shadow"></p>
+<figcaption>The <strong><code>renv</code></strong> library system<br>(<strong>global cache</strong>)</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section></section>
+<section>
+<section id="using-renv" class="title-slide slide level1 center">
+<h1>Using renv</h1>
+
+</section>
+<section id="initializing-renv-in-a-project" class="slide level2 size-sm scrollable">
+<h2>Initializing renv in a project</h2>
+<ol type="1">
+<li><strong>Initialize</strong> <code>renv</code> in an <strong>existing project</strong><sup>1</sup> by running:</li>
+</ol>
+<div class="width-33">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="" aria-label="1"></a>renv<span class="sc">::</span><span class="fu">init</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="fragment">
+<p><span class="vspace-xs"></span></p>
+<ol start="2" type="1">
+<li><strong>Restart</strong>: after initializing <code>renv</code>, you should see the following message:</li>
+</ol>
+<div class="width-66 box-shadow">
+<pre><code>renv activated -- Please restart the R session.</code></pre>
+</div>
+</div>
+<div class="fragment">
+<p><span class="vspace-xs"></span></p>
+<ol start="3" type="1">
+<li><strong>Verify</strong>: after restarting your R session, you should see something similar to:</li>
+</ol>
+<div class="width-66 box-shadow">
+<pre><code>R version 4.6.2 (2026-10-29) -- "Diversified Portfolio"
+
+...
+
+- Project '~/git/course-renv' loaded. [renv 1.3.1]</code></pre>
+</div>
+</div>
+<aside><ol class="aside-footnotes"><li id="fn1"><p>You can also enable automatic <code>renv</code> initialization when creating a new project in Positron or RStudio.</p></li></ol></aside></section>
+<section id="what-did-renv-create" class="slide level2 size-sm">
+<h2>What did renv create?</h2>
+<p>Additional files have been created by <code>renv</code></p>
+<p><span class="vspace-sm"></span></p>
+<div class="width-33 box-shadow">
 <pre><code>.
 ├── .Rprofile
 │
@@ -621,721 +549,295 @@ Platform: x86_64-redhat-linux-gnu
 │   └── settings.dcf
 │
 └── renv.lock</code></pre>
-</div><div class="column" style="width:50%;">
-
-</div></div>
-</section>
-<section id="what-happened-1" class="slide level2">
-<h2>What happened?</h2>
-<div class="columns">
-<div class="column" style="width:50%;">
-<pre><code>.
-├── .Rprofile          # Activate renv on project opening
-│
-├── renv/
-│   ├── .gitignore
-│   ├── activate.R
-│   ├── library/
-│   └── settings.dcf
-│
-└── renv.lock</code></pre>
-</div><div class="column" style="width:50%;">
-
-</div></div>
-</section>
-<section id="what-happened-2" class="slide level2">
-<h2>What happened?</h2>
-<div class="columns">
-<div class="column" style="width:50%;">
-<pre><code>.
-├── .Rprofile          # Activate renv on project opening
-│
-├── renv/
-│   ├── .gitignore     # Ignore large renv files (e.g. packages)
-│   ├── activate.R     # R script to launch renv
-│   ├── library/       # R packages
-│   └── settings.dcf   # renv settings
-│
-└── renv.lock</code></pre>
-</div><div class="column" style="width:50%;">
-
-</div></div>
-</section>
-<section id="what-happened-3" class="slide level2">
-<h2>What happened?</h2>
-<div class="columns">
-<div class="column" style="width:50%;">
-<pre><code>.
-├── .Rprofile          # Activate renv on project opening
-│
-├── renv/
-│   ├── .gitignore     # Ignore large renv files (e.g. packages)
-│   ├── activate.R     # R script to launch renv
-│   ├── library/       # R packages
-│   └── settings.dcf   # renv settings
-│
-└── renv.lock          # Packages metadata, a.k.a the Lockfile</code></pre>
-</div><div class="column" style="width:50%;">
-
-</div></div>
-</section>
-<section id="the-lockfile" class="slide level2">
-<h2>The lockfile</h2>
-<p>It’s a simple <strong><code>JSON</code></strong> (JavaScript Object Notation) file that specifies package metadata:</p>
+</div>
+<p><span class="vspace-sm"></span></p>
 <ul>
-<li>package name</li>
-<li>package version</li>
-<li>package repository URL</li>
+<li><strong><code>.Rprofile</code></strong>: automatically activate <code>renv</code> when starting the session</li>
+<li><strong><code>renv/</code></strong>: contains project-specific <strong>R package library</strong> and <code>renv</code> settings</li>
+<li><strong><code>renv.lock</code></strong>: record of package versions and sources - a.k.a the <strong>lockfile</strong></li>
 </ul>
+</section>
+<section id="the-lockfile" class="slide level2 size-sm">
+<h2>The Lockfile</h2>
+<p>The <strong><code>renv.lock</code></strong> is a <strong>JSON</strong> (JavaScript Object Notation) file that records package metadata</p>
+<div class="grid g-gap-4">
+<div class="g-col-6">
+<p>Including:</p>
+<ul>
+<li>Package name</li>
+<li>Package version</li>
+<li>Package source (e.g.&nbsp;repository)</li>
+</ul>
+</div>
+<div class="g-col-6 size-sm fragment">
+<div style="margin-top: 1.3em;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource json number-lines code-with-copy"><code class="sourceCode json"><span id="cb7-1"><a href="" aria-label="1"></a><span class="fu">{</span></span>
+<span id="cb7-2"><a href="" aria-label="2"></a>  <span class="dt">"R"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb7-3"><a href="" aria-label="3"></a>    <span class="dt">"Version"</span><span class="fu">:</span> <span class="st">"4.6.2"</span><span class="fu">,</span></span>
+<span id="cb7-4"><a href="" aria-label="4"></a>    <span class="dt">"Repositories"</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb7-5"><a href="" aria-label="5"></a>      <span class="fu">{</span></span>
+<span id="cb7-6"><a href="" aria-label="6"></a>        <span class="dt">"Name"</span><span class="fu">:</span> <span class="st">"CRAN"</span><span class="fu">,</span></span>
+<span id="cb7-7"><a href="" aria-label="7"></a>        <span class="dt">"URL"</span><span class="fu">:</span> <span class="st">"https://cloud.r-project.org"</span></span>
+<span id="cb7-8"><a href="" aria-label="8"></a>      <span class="fu">}</span></span>
+<span id="cb7-9"><a href="" aria-label="9"></a>    <span class="ot">]</span></span>
+<span id="cb7-10"><a href="" aria-label="10"></a>  <span class="fu">},</span></span>
+<span id="cb7-11"><a href="" aria-label="11"></a>  <span class="dt">"Packages"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb7-12"><a href="" aria-label="12"></a>    <span class="dt">"renv"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb7-13"><a href="" aria-label="13"></a>      <span class="dt">"Package"</span><span class="fu">:</span> <span class="st">"renv"</span><span class="fu">,</span></span>
+<span id="cb7-14"><a href="" aria-label="14"></a>      <span class="dt">"Version"</span><span class="fu">:</span> <span class="st">"1.3.1"</span><span class="fu">,</span></span>
+<span id="cb7-15"><a href="" aria-label="15"></a>      <span class="dt">"Source"</span><span class="fu">:</span> <span class="st">"Repository"</span><span class="fu">,</span></span>
+<span id="cb7-16"><a href="" aria-label="16"></a>      <span class="er">...</span></span>
+<span id="cb7-17"><a href="" aria-label="17"></a>      <span class="dt">"Imports"</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb7-18"><a href="" aria-label="18"></a>        <span class="st">"utils"</span></span>
+<span id="cb7-19"><a href="" aria-label="19"></a>      <span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb7-20"><a href="" aria-label="20"></a>      <span class="er">...</span></span>
+<span id="cb7-21"><a href="" aria-label="21"></a>      <span class="dt">"Repository"</span><span class="fu">:</span> <span class="st">"CRAN"</span></span>
+<span id="cb7-22"><a href="" aria-label="22"></a>    <span class="fu">},</span></span>
+<span id="cb7-23"><a href="" aria-label="23"></a>    <span class="er">...</span></span>
+<span id="cb7-24"><a href="" aria-label="24"></a>  <span class="fu">}</span></span>
+<span id="cb7-25"><a href="" aria-label="25"></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</section>
+<section id="keeping-the-r-project-in-sync" class="slide level2 size-sm">
+<h2>Keeping the R project in sync</h2>
+<p><code>renv</code> ensures consistency between the project code, the installed packages, and the lockfile</p>
+<p><span class="vspace-sm"></span></p>
+<div class="grid">
+<div class="g-col-6">
+<div style="margin-top: 1em;">
+
+</div>
+<div class="quarto-figure quarto-figure-left">
+<figure>
+<p><img data-src="images/renv-states.png" class="quarto-figure quarto-figure-left" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+<div class="g-col-6 size-sm">
 <div class="fragment">
-<p><br></p>
-<div class="columns">
-<div class="column" style="width:50%;">
-<p><strong>Preview of a lockfile</strong> (<code>renv.lock</code>)</p>
-</div><div class="column" style="width:50%;">
-<pre><code>{
-  "R": {
-  
-    "Version": "4.5.2",
-    "Repositories": [
-      {
-        "Name": "CRAN",
-        "URL": "https://cloud.r-project.org"
-      }
-    ]
-  },
-  
-  "Packages": {
-  
-    "renv": {
-      "Package": "renv",
-      "Version": "1.1.5",
-      "Source": "Repository",
-      "Repository": "CRAN",
-      "Requirements": [
-         "utils"
-      ],
-      "Hash": "47623f66b4e80b3b0587bc5d7b309888"
-    }
-  }
-}</code></pre>
-</div></div>
+<p><span class="bg-note" style="border-radius: 50px;">1</span> All packages <strong>used</strong> in the code should be <strong>installed</strong></p>
+<p><span class="bg-note" style="border-radius: 50px;">2</span> All <strong>installed packages</strong> should be <strong>used</strong> in the code</p>
+<p><span class="vspace-2xs"></span></p>
 </div>
-</section>
-<section id="the-lockfile-1" class="slide level2">
-<h2>The lockfile</h2>
-<p>It’s a simple <strong><code>JSON</code></strong> (JavaScript Object Notation) file that specifies package metadata:</p>
-<ul>
-<li>package name</li>
-<li>package version</li>
-<li>package repository URL</li>
-</ul>
-<p><br></p>
-<div class="columns">
-<div class="column" style="width:50%;">
-<p><strong>Preview of a lockfile</strong> (<code>renv.lock</code>)</p>
-<p><br><br><br><br></p>
-<p><i class="fa-solid fa-circle-right" aria-label="circle-right"></i>&nbsp; To collaborate you only need to <strong>share the <code>renv.lock</code></strong></p>
-</div><div class="column" style="width:50%;">
-<pre><code>{
-  "R": {
-  
-    "Version": "4.5.2",
-    "Repositories": [
-      {
-        "Name": "CRAN",
-        "URL": "https://cloud.r-project.org"
-      }
-    ]
-  },
-  
-  "Packages": {
-  
-    "renv": {
-      "Package": "renv",
-      "Version": "1.1.5",
-      "Source": "Repository",
-      "Repository": "CRAN",
-      "Requirements": [
-         "utils"
-      ],
-      "Hash": "47623f66b4e80b3b0587bc5d7b309888"
-    }
-  }
-}</code></pre>
-</div></div>
-</section>
-<section id="working-w-renv" class="slide level2">
-<h2>Working w/ <code>renv</code></h2>
-<ul>
-<li><strong><code>renv::status()</code></strong> is your friend</li>
-</ul>
-<blockquote>
-<p>Use this function at any time to check inconsistencies between <strong><code>lockfile</code></strong>, <strong><code>library</code></strong> and <strong><code>code</code></strong></p>
-</blockquote>
 <div class="fragment">
-<div class="columns">
-<div class="column" style="width:45%;">
-<div class="small">
-<p><i class="fa-solid fa-circle-right" aria-label="circle-right"></i>&nbsp; Package <strong>used</strong> but <strong>not installed</strong> in the project library</p>
+<p><span class="bg-note" style="border-radius: 50px;">3</span> All packages <strong>used</strong> in the code should be <strong>recorded</strong></p>
+<p><span class="bg-note" style="border-radius: 50px;">4</span> All <strong>recorded packages</strong> should be <strong>used</strong> in the code</p>
+<p><span class="vspace-2xs"></span></p>
 </div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href=""></a>renv<span class="sc">::</span><span class="fu">status</span>()</span>
-<span id="cb15-2"><a href=""></a></span>
-<span id="cb15-3"><a href=""></a><span class="co"># The following package(s) are used in this project, but are </span></span>
-<span id="cb15-4"><a href=""></a><span class="co"># not installed:</span></span>
-<span id="cb15-5"><a href=""></a><span class="co"># - fs</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="fragment">
+<p><span class="bg-note" style="border-radius: 50px;">5</span> All <strong>installed packages</strong> should be <strong>recorded</strong></p>
+<p><span class="bg-note" style="border-radius: 50px;">6</span> All <strong>recorded packages</strong> should be <strong>installed</strong></p>
 </div>
-<p><span class="small"><i class="fa-solid fa-lightbulb" aria-label="lightbulb"></i>&nbsp; <em>use <strong><code>renv::install()</code></strong></em></span></p>
-</div><div class="column" style="width:10%;">
-
-</div><div class="column" style="width:45%;">
-
-</div></div>
+</div>
 </div>
 </section>
-<section id="working-w-renv-1" class="slide level2">
-<h2>Working w/ <code>renv</code></h2>
-<ul>
-<li><strong><code>renv::status()</code></strong> is your friend</li>
-</ul>
-<blockquote>
-<p>Use this function at any time to check inconsistencies between <strong><code>lockfile</code></strong>, <strong><code>library</code></strong> and <strong><code>code</code></strong></p>
-</blockquote>
-<div class="columns">
-<div class="column" style="width:45%;">
-<div class="small">
-<p><i class="fa-solid fa-circle-right" aria-label="circle-right"></i>&nbsp; Package <strong>used</strong> but <strong>not installed</strong> in the project library</p>
+<section id="renvstatus-is-your-friend" class="slide level2 size-sm">
+<h2>renv::status() is your friend</h2>
+<p>Use the <strong><code>renv::status()</code></strong> function at any time to check inconsistencies between <strong>lockfile</strong>, <strong>library</strong> and <strong>code</strong></p>
+<p><span class="vspace-sm"></span></p>
+<div class="grid g-gap-4">
+<div class="g-col-6 fragment">
+<div class="size-sm">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="" aria-label="1"></a>renv<span class="sc">::</span><span class="fu">status</span>()</span>
+<span id="cb8-2"><a href="" aria-label="2"></a></span>
+<span id="cb8-3"><a href="" aria-label="3"></a><span class="co"># The following package(s) are used in this project,</span></span>
+<span id="cb8-4"><a href="" aria-label="4"></a><span class="co"># but are not installed:</span></span>
+<span id="cb8-5"><a href="" aria-label="5"></a><span class="co">#</span></span>
+<span id="cb8-6"><a href="" aria-label="6"></a><span class="co"># - fs</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Package <strong>used</strong> but <strong>not installed</strong> in the project library</p>
 </div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href=""></a>renv<span class="sc">::</span><span class="fu">status</span>()</span>
-<span id="cb16-2"><a href=""></a></span>
-<span id="cb16-3"><a href=""></a><span class="co"># The following package(s) are used in this project, but are </span></span>
-<span id="cb16-4"><a href=""></a><span class="co"># not installed:</span></span>
-<span id="cb16-5"><a href=""></a><span class="co"># - fs</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><span class="small"><i class="fa-solid fa-lightbulb" aria-label="lightbulb"></i>&nbsp; <em>use <strong><code>renv::install()</code></strong></em></span></p>
-</div><div class="column" style="width:10%;">
-
-</div><div class="column" style="width:45%;">
-<div class="small">
-<p><i class="fa-solid fa-circle-right" aria-label="circle-right"></i>&nbsp; Package <strong>used</strong> and <strong>installed</strong> but <strong>not recorded</strong> in the lockfile</p>
+<div class="g-col-6 fragment">
+<div class="size-sm">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="" aria-label="1"></a>renv<span class="sc">::</span><span class="fu">status</span>()</span>
+<span id="cb9-2"><a href="" aria-label="2"></a></span>
+<span id="cb9-3"><a href="" aria-label="3"></a><span class="co"># The following package(s) are in an inconsistent state:</span></span>
+<span id="cb9-4"><a href="" aria-label="4"></a><span class="co"># </span></span>
+<span id="cb9-5"><a href="" aria-label="5"></a><span class="co"># package   installed   recorded   used</span></span>
+<span id="cb9-6"><a href="" aria-label="6"></a><span class="co"># fs        y           n          y </span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Package <strong>used</strong> and <strong>installed</strong> but <strong>not recorded</strong> in the lockfile</p>
 </div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href=""></a>renv<span class="sc">::</span><span class="fu">status</span>()</span>
-<span id="cb17-2"><a href=""></a></span>
-<span id="cb17-3"><a href=""></a><span class="co"># The following package(s) are in an inconsistent state:</span></span>
-<span id="cb17-4"><a href=""></a><span class="co"># </span></span>
-<span id="cb17-5"><a href=""></a><span class="co"># package installed recorded used</span></span>
-<span id="cb17-6"><a href=""></a><span class="co"># fs      y         n        y </span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><span class="small"><i class="fa-solid fa-lightbulb" aria-label="lightbulb"></i>&nbsp; <em>use <strong><code>renv::snapshot()</code></strong></em></span></p>
-</div></div>
+<div class="g-col-6 fragment">
+<div class="size-sm">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="" aria-label="1"></a>renv<span class="sc">::</span><span class="fu">status</span>()</span>
+<span id="cb10-2"><a href="" aria-label="2"></a></span>
+<span id="cb10-3"><a href="" aria-label="3"></a><span class="co"># The following package(s) are in an inconsistent state:</span></span>
+<span id="cb10-4"><a href="" aria-label="4"></a><span class="co"># </span></span>
+<span id="cb10-5"><a href="" aria-label="5"></a><span class="co"># package   installed   recorded   used</span></span>
+<span id="cb10-6"><a href="" aria-label="6"></a><span class="co"># fs        y           y          n </span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Package <strong>not used</strong> but <strong>recorded</strong> in the lockfile</p>
+</div>
+</div>
+<div class="g-col-6 fragment">
+<div class="size-sm">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="" aria-label="1"></a>renv<span class="sc">::</span><span class="fu">status</span>()</span>
+<span id="cb11-2"><a href="" aria-label="2"></a></span>
+<span id="cb11-3"><a href="" aria-label="3"></a><span class="co"># No issues found -- the project is in a consistent</span></span>
+<span id="cb11-4"><a href="" aria-label="4"></a><span class="co"># state. </span></span>
+<span id="cb11-5"><a href="" aria-label="5"></a><span class="co">#</span></span>
+<span id="cb11-6"><a href="" aria-label="6"></a><span class="co">#</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Nothing to do <i class="fa-solid fa-champagne-glasses" aria-label="champagne-glasses"></i></p>
+</div>
+</div>
+</div>
 </section>
-<section id="working-w-renv-2" class="slide level2">
-<h2>Working w/ <code>renv</code></h2>
-<ul>
-<li><strong><code>renv::status()</code></strong> is your friend</li>
-</ul>
-<blockquote>
-<p>Use this function at any time to check inconsistencies between <strong><code>lockfile</code></strong>, <strong><code>library</code></strong> and <strong><code>code</code></strong></p>
-</blockquote>
-<div class="columns">
-<div class="column" style="width:45%;">
-<div class="small">
-<p><i class="fa-solid fa-circle-right" aria-label="circle-right"></i>&nbsp; Package <strong>used</strong> but <strong>not installed</strong> in the project library</p>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href=""></a>renv<span class="sc">::</span><span class="fu">status</span>()</span>
-<span id="cb18-2"><a href=""></a></span>
-<span id="cb18-3"><a href=""></a><span class="co"># The following package(s) are used in this project, but are </span></span>
-<span id="cb18-4"><a href=""></a><span class="co"># not installed:</span></span>
-<span id="cb18-5"><a href=""></a><span class="co"># - fs</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p><span class="small"><i class="fa-solid fa-lightbulb" aria-label="lightbulb"></i>&nbsp; <em>use <strong><code>renv::install()</code></strong></em></span></p>
-</div><div class="column" style="width:10%;">
-
-</div><div class="column" style="width:45%;">
-<div class="small">
-<p><i class="fa-solid fa-circle-right" aria-label="circle-right"></i>&nbsp; Package <strong>used</strong> and <strong>installed</strong> but <strong>not recorded</strong> in the lockfile</p>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href=""></a>renv<span class="sc">::</span><span class="fu">status</span>()</span>
-<span id="cb19-2"><a href=""></a></span>
-<span id="cb19-3"><a href=""></a><span class="co"># The following package(s) are in an inconsistent state:</span></span>
-<span id="cb19-4"><a href=""></a><span class="co"># </span></span>
-<span id="cb19-5"><a href=""></a><span class="co"># package installed recorded used</span></span>
-<span id="cb19-6"><a href=""></a><span class="co"># fs      y         n        y </span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p><span class="small"><i class="fa-solid fa-lightbulb" aria-label="lightbulb"></i>&nbsp; <em>use <strong><code>renv::snapshot()</code></strong></em></span></p>
-</div></div>
-<p><br></p>
-<div class="columns">
-<div class="column" style="width:45%;">
-<div class="small">
-<p><i class="fa-solid fa-circle-right" aria-label="circle-right"></i>&nbsp; Package <strong>not used</strong> but <strong>recorded</strong> in the lockfile</p>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href=""></a>renv<span class="sc">::</span><span class="fu">status</span>()</span>
-<span id="cb20-2"><a href=""></a></span>
-<span id="cb20-3"><a href=""></a><span class="co"># The following package(s) are in an inconsistent state:</span></span>
-<span id="cb20-4"><a href=""></a><span class="co"># </span></span>
-<span id="cb20-5"><a href=""></a><span class="co"># package installed recorded used</span></span>
-<span id="cb20-6"><a href=""></a><span class="co"># fs      y         y        n  </span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p><span class="small"><i class="fa-solid fa-lightbulb" aria-label="lightbulb"></i>&nbsp; <em>use <strong><code>renv::snapshot()</code></strong> and <strong><code>renv::remove("fs")</code></strong> (optional)</em></span></p>
-</div><div class="column" style="width:10%;">
-
-</div><div class="column" style="width:45%;">
-
-</div></div>
-</section>
-<section id="working-w-renv-3" class="slide level2">
-<h2>Working w/ <code>renv</code></h2>
-<ul>
-<li><strong><code>renv::status()</code></strong> is your friend</li>
-</ul>
-<blockquote>
-<p>Use this function at any time to check inconsistencies between <strong><code>lockfile</code></strong>, <strong><code>library</code></strong> and <strong><code>code</code></strong></p>
-</blockquote>
-<div class="columns">
-<div class="column" style="width:45%;">
-<div class="small">
-<p><i class="fa-solid fa-circle-right" aria-label="circle-right"></i>&nbsp; Package <strong>used</strong> but <strong>not installed</strong> in the project library</p>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href=""></a>renv<span class="sc">::</span><span class="fu">status</span>()</span>
-<span id="cb21-2"><a href=""></a></span>
-<span id="cb21-3"><a href=""></a><span class="co"># The following package(s) are used in this project, but are </span></span>
-<span id="cb21-4"><a href=""></a><span class="co"># not installed:</span></span>
-<span id="cb21-5"><a href=""></a><span class="co"># - fs</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p><span class="small"><i class="fa-solid fa-lightbulb" aria-label="lightbulb"></i>&nbsp; <em>use <strong><code>renv::install()</code></strong></em></span></p>
-</div><div class="column" style="width:10%;">
-
-</div><div class="column" style="width:45%;">
-<div class="small">
-<p><i class="fa-solid fa-circle-right" aria-label="circle-right"></i>&nbsp; Package <strong>used</strong> and <strong>installed</strong> but <strong>not recorded</strong> in the lockfile</p>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href=""></a>renv<span class="sc">::</span><span class="fu">status</span>()</span>
-<span id="cb22-2"><a href=""></a></span>
-<span id="cb22-3"><a href=""></a><span class="co"># The following package(s) are in an inconsistent state:</span></span>
-<span id="cb22-4"><a href=""></a><span class="co"># </span></span>
-<span id="cb22-5"><a href=""></a><span class="co"># package installed recorded used</span></span>
-<span id="cb22-6"><a href=""></a><span class="co"># fs      y         n        y </span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p><span class="small"><i class="fa-solid fa-lightbulb" aria-label="lightbulb"></i>&nbsp; <em>use <strong><code>renv::snapshot()</code></strong></em></span></p>
-</div></div>
-<p><br></p>
-<div class="columns">
-<div class="column" style="width:45%;">
-<div class="small">
-<p><i class="fa-solid fa-circle-right" aria-label="circle-right"></i>&nbsp; Package <strong>not used</strong> but <strong>recorded</strong> in the lockfile</p>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href=""></a>renv<span class="sc">::</span><span class="fu">status</span>()</span>
-<span id="cb23-2"><a href=""></a></span>
-<span id="cb23-3"><a href=""></a><span class="co"># The following package(s) are in an inconsistent state:</span></span>
-<span id="cb23-4"><a href=""></a><span class="co"># </span></span>
-<span id="cb23-5"><a href=""></a><span class="co"># package installed recorded used</span></span>
-<span id="cb23-6"><a href=""></a><span class="co"># fs      y         y        n  </span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p><span class="small"><i class="fa-solid fa-lightbulb" aria-label="lightbulb"></i>&nbsp; <em>use <strong><code>renv::snapshot()</code></strong> and <strong><code>renv::remove("fs")</code></strong> (optional)</em></span></p>
-</div><div class="column" style="width:10%;">
-
-</div><div class="column" style="width:45%;">
-<div class="small">
-<p><i class="fa-solid fa-circle-right" aria-label="circle-right"></i>&nbsp; Package <strong>used</strong>, <strong>installed</strong> and <strong>recorded</strong> in the lockfile</p>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href=""></a>renv<span class="sc">::</span><span class="fu">status</span>()</span>
-<span id="cb24-2"><a href=""></a></span>
-<span id="cb24-3"><a href=""></a><span class="co"># No issues found -- the project is in a consistent state. </span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p><span class="small"><i class="fa-solid fa-champagne-glasses" aria-label="champagne-glasses"></i>&nbsp; Nothing to do!</span></p>
-</div></div>
-</section>
-<section id="installing-packages" class="slide level2">
+<section id="installing-packages" class="slide level2 size-sm">
 <h2>Installing packages</h2>
-<ul>
-<li><strong><code>renv::install()</code></strong> to install packages in your project library</li>
-</ul>
-<blockquote>
-<p>You can install the latest version of a package, a specific version of a package, a package from GitHub, GitLab, etc.</p>
-</blockquote>
-<p><br></p>
-<div class="columns">
-<div class="column" style="width:50%;">
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href=""></a><span class="co"># Install the latest version from CRAN ----</span></span>
-<span id="cb25-2"><a href=""></a>renv<span class="sc">::</span><span class="fu">install</span>(<span class="st">"fs"</span>)</span>
-<span id="cb25-3"><a href=""></a></span>
-<span id="cb25-4"><a href=""></a><span class="co"># Install a specific version ----</span></span>
-<span id="cb25-5"><a href=""></a>renv<span class="sc">::</span><span class="fu">install</span>(<span class="st">"fs@1.6.0"</span>)</span>
-<span id="cb25-6"><a href=""></a></span>
-<span id="cb25-7"><a href=""></a><span class="co"># Install the development version from GitHub ----</span></span>
-<span id="cb25-8"><a href=""></a>renv<span class="sc">::</span><span class="fu">install</span>(<span class="st">"r-lib/fs"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</div><div class="column" style="width:50%;">
-
-</div></div>
-<p><br></p>
+<p>Use the <strong><code>renv::install()</code></strong> function to install packages in your project library</p>
 <div class="fragment">
-<p><i class="fa-solid fa-circle-right" aria-label="circle-right"></i>&nbsp; You can install <strong>all required packages</strong> (automatically detected by <code>renv</code>) as follow:</p>
-<p><br></p>
-<div class="columns">
-<div class="column" style="width:50%;">
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href=""></a><span class="co"># Install (latest versions of) all required packages ----</span></span>
-<span id="cb26-2"><a href=""></a>renv<span class="sc">::</span><span class="fu">install</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><span class="vspace-sm"></span></p>
+<div class="grid">
+<div class="g-col-6">
+<p>You can install:</p>
+<ul>
+<li>the latest version of a package</li>
+<li>a specific version of a package</li>
+<li>a package from GitHub</li>
+</ul>
 </div>
-</div><div class="column" style="width:50%;">
-
-</div></div>
+<div class="g-col-6">
+<div style="margin-top: 1em;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="" aria-label="1"></a><span class="co"># Install the latest version from CRAN ----</span></span>
+<span id="cb12-2"><a href="" aria-label="2"></a>renv<span class="sc">::</span><span class="fu">install</span>(<span class="st">"fs"</span>)</span>
+<span id="cb12-3"><a href="" aria-label="3"></a></span>
+<span id="cb12-4"><a href="" aria-label="4"></a><span class="co"># Install a specific version ----</span></span>
+<span id="cb12-5"><a href="" aria-label="5"></a>renv<span class="sc">::</span><span class="fu">install</span>(<span class="st">"fs@1.6.0"</span>)</span>
+<span id="cb12-6"><a href="" aria-label="6"></a></span>
+<span id="cb12-7"><a href="" aria-label="7"></a><span class="co"># Install the development version from GitHub ----</span></span>
+<span id="cb12-8"><a href="" aria-label="8"></a>renv<span class="sc">::</span><span class="fu">install</span>(<span class="st">"r-lib/fs"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</div>
+<div class="fragment">
+<p><span class="vspace-sm"></span></p>
+<p>You can also install <strong>all required packages</strong> (automatically detected by <code>renv</code>) in one command:</p>
+<div class="width-66">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="" aria-label="1"></a><span class="co"># Install (latest versions of) all required packages ----</span></span>
+<span id="cb13-2"><a href="" aria-label="2"></a>renv<span class="sc">::</span><span class="fu">install</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 </div>
 </section>
-<section id="updating-the-lockfile" class="slide level2">
+<section id="updating-the-lockfile" class="slide level2 size-sm">
 <h2>Updating the lockfile</h2>
-<ul>
-<li><strong><code>renv::snapshot()</code></strong> to update the lockfile (package metadata)</li>
-</ul>
-<blockquote>
-<p>This function will add and/or remove package metadata in the lockfile</p>
-</blockquote>
+<p>Use the <strong><code>renv::snapshot()</code></strong> function to update the lockfile (package metadata).</p>
+<p><span class="vspace-sm"></span></p>
 <div class="fragment">
-<p><br></p>
-<div class="columns">
-<div class="column" style="width:50%;">
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href=""></a><span class="co"># Update the lockfile ----</span></span>
-<span id="cb27-2"><a href=""></a>renv<span class="sc">::</span><span class="fu">snapshot</span>()</span>
-<span id="cb27-3"><a href=""></a></span>
-<span id="cb27-4"><a href=""></a><span class="co"># The following package(s) will be updated in the lockfile:</span></span>
-<span id="cb27-5"><a href=""></a><span class="co"># </span></span>
-<span id="cb27-6"><a href=""></a><span class="co"># # CRAN ----------------------------------------------------</span></span>
-<span id="cb27-7"><a href=""></a><span class="co"># - fs    [1.6.6 -&gt; *]</span></span>
-<span id="cb27-8"><a href=""></a><span class="co"># - cli   [* -&gt; 3.6.5]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="width-66">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="" aria-label="1"></a><span class="co"># Update the lockfile ----</span></span>
+<span id="cb14-2"><a href="" aria-label="2"></a>renv<span class="sc">::</span><span class="fu">snapshot</span>()</span>
+<span id="cb14-3"><a href="" aria-label="3"></a></span>
+<span id="cb14-4"><a href="" aria-label="4"></a><span class="co"># The following package(s) will be updated in the lockfile:</span></span>
+<span id="cb14-5"><a href="" aria-label="5"></a><span class="co"># </span></span>
+<span id="cb14-6"><a href="" aria-label="6"></a><span class="co"># # CRAN ----------------------------------------------------</span></span>
+<span id="cb14-7"><a href="" aria-label="7"></a><span class="co"># - fs    [2.1.0 -&gt; *]</span></span>
+<span id="cb14-8"><a href="" aria-label="8"></a><span class="co"># - cli   [* -&gt; 3.6.6]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-</div><div class="column" style="width:5%;">
-
-</div><div class="column" style="width:45%;">
-<div class="small">
-<p><br></p>
+<p><span class="vspace-sm"></span></p>
 <ul>
 <li><strong>Remove</strong> the <code>fs</code> package metadata from the lockfile</li>
 <li><strong>Add</strong> the <code>cli</code> package metadata to the lockfile</li>
 </ul>
 </div>
-</div></div>
-</div>
-</section>
-<section id="cleaning-project-library" class="slide level2">
-<h2>Cleaning project library</h2>
-<ul>
-<li><strong><code>renv::remove(...)</code></strong> to uninstall package(s) from project library (<strong>optional</strong>)</li>
-</ul>
-<p><br></p>
-<div class="columns">
-<div class="column" style="width:50%;">
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href=""></a><span class="co"># Uninstall package ----</span></span>
-<span id="cb28-2"><a href=""></a>renv<span class="sc">::</span><span class="fu">remove</span>(<span class="st">"fs"</span>)</span>
-<span id="cb28-3"><a href=""></a></span>
-<span id="cb28-4"><a href=""></a><span class="co"># - Removing package(s) from project library ...</span></span>
-<span id="cb28-5"><a href=""></a><span class="co">#   Removing package 'fs' ... Done!</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</div><div class="column" style="width:50%;">
+</section></section>
+<section>
+<section id="collaborating-with-renv" class="title-slide slide level1 center">
+<h1>Collaborating with renv</h1>
 
-</div></div>
 </section>
-<section id="collaborating-w-renv" class="slide level2">
-<h2>Collaborating w/ <code>renv</code></h2>
-<p><i class="fa-solid fa-circle-right" aria-label="circle-right"></i>&nbsp; You just need to share the <strong><code>renv.lock</code></strong> file</p>
+<section id="collaborating-with-renv-1" class="slide level2 size-sm">
+<h2>Collaborating with renv</h2>
+<div class="width-75 center">
+<div class="callout callout-important callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Important</strong></p>
+</div>
+<div class="callout-content">
+<ul>
+<li>Identify <strong>one user</strong> who will explicitly run <strong><code>renv::init()</code></strong> to initialize <code>renv</code> in the project</li>
+<li>Check that the <code>renv/.gitignore</code> file contains the <strong><code>library/</code></strong> entry</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
 <div class="fragment">
-<p><br></p>
-<div class="columns">
-<div class="column" style="width:45%;">
-<div class="small">
-<p><strong>1. Colleague A</strong></p>
+<p><span class="vspace-2xs"></span></p>
 <ul>
-<li>Initialize <code>renv</code> in the project w/ <strong><code>renv::init()</code></strong></li>
-<li>Add <code>.Rprofile</code> &amp; <code>renv/</code> to <strong><code>.gitignore</code></strong></li>
-<li>Install required packages w/ <strong><code>renv::install()</code></strong></li>
-<li>[ Use new packages in code ]</li>
-<li>[ Install new packages w/ <strong><code>renv::install()</code></strong> ]</li>
-<li>Update the lockfile w/ <strong><code>renv::snapshot()</code></strong></li>
-<li>Stage, commit and push changes to <strong><code>GitHub</code></strong></li>
+<li>The user who initialized <code>renv</code> shares the project sources with the collaborators</li>
+<li>When a collaborator first opens the project, <code>renv</code> should automatically bootstrap itself</li>
+<li>The collaborator then runs <strong><code>renv::restore()</code></strong> to restore the project library locally</li>
 </ul>
 </div>
-</div><div class="column" style="width:10%;">
-
-</div><div class="column" style="width:45%;">
-
-</div></div>
+<div class="fragment">
+<p><span class="vspace-2xs"></span></p>
+<div class="width-75 center">
+<div class="callout callout-important callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Important</strong></p>
+</div>
+<div class="callout-content">
+<p>After running <code>git pull</code> each collaborator must run <strong><code>renv::restore()</code></strong> to restore the project library locally if the lockfile has changed.</p>
+</div>
+</div>
+</div>
+</div>
+<p><span class="vspace-2xs"></span></p>
+<p><span class="size-sm">For more information <a href="https://rstudio.github.io/renv/articles/collaborating.html"><i class="fa-solid fa-up-right-from-square fa-xs" aria-label="up-right-from-square"></i></a></span></p>
 </div>
 </section>
-<section id="collaborating-w-renv-1" class="slide level2">
-<h2>Collaborating w/ <code>renv</code></h2>
-<p><i class="fa-solid fa-circle-right" aria-label="circle-right"></i>&nbsp; You just need to share the <strong><code>renv.lock</code></strong> file</p>
-<p><br></p>
-<div class="columns">
-<div class="column" style="width:45%;">
-<div class="small">
-<p><strong>1. Colleague A</strong></p>
-<ul>
-<li>Initialize <code>renv</code> in the project w/ <strong><code>renv::init()</code></strong></li>
-<li>Add <code>.Rprofile</code> &amp; <code>renv/</code> to <strong><code>.gitignore</code></strong></li>
-<li>Install required packages w/ <strong><code>renv::install()</code></strong></li>
-<li>[ Use new packages in code ]</li>
-<li>[ Install new packages w/ <strong><code>renv::install()</code></strong> ]</li>
-<li>Update the lockfile w/ <strong><code>renv::snapshot()</code></strong></li>
-<li>Stage, commit and push changes to <strong><code>GitHub</code></strong></li>
-</ul>
-</div>
-</div><div class="column" style="width:10%;">
-
-</div><div class="column" style="width:45%;">
-<div class="small">
-<p><strong>2. Colleague B / C / …</strong></p>
-<ul>
-<li>Pull changes from <strong><code>GitHub</code></strong></li>
-<li>Initialize <code>renv</code> w/ <strong><code>renv::init(bare = TRUE)</code></strong></li>
-<li>Restore project library from a lockfile w/ <strong><code>renv::restore()</code></strong></li>
-<li>[ Use new packages in code ]</li>
-<li>[ Install new packages w/ <strong><code>renv::install()</code></strong> ]</li>
-<li>Update the lockfile w/ <strong><code>renv::snapshot()</code></strong></li>
-<li>Stage, commit and push changes to <strong><code>GitHub</code></strong></li>
-</ul>
-</div>
-</div></div>
-</section>
-<section id="collaborating-w-renv-2" class="slide level2">
-<h2>Collaborating w/ <code>renv</code></h2>
-<p><i class="fa-solid fa-circle-right" aria-label="circle-right"></i>&nbsp; You just need to share the <strong><code>renv.lock</code></strong> file</p>
-<p><br></p>
-<div class="columns">
-<div class="column" style="width:45%;">
-<div class="small">
-<p><strong>1. Colleague A</strong></p>
-<ul>
-<li>Initialize <code>renv</code> in the project w/ <strong><code>renv::init()</code></strong></li>
-<li>Add <code>.Rprofile</code> &amp; <code>renv/</code> to <strong><code>.gitignore</code></strong></li>
-<li>Install required packages w/ <strong><code>renv::install()</code></strong></li>
-<li>[ Use new packages in code ]</li>
-<li>[ Install new packages w/ <strong><code>renv::install()</code></strong> ]</li>
-<li>Update the lockfile w/ <strong><code>renv::snapshot()</code></strong></li>
-<li>Stage, commit and push changes to <strong><code>GitHub</code></strong></li>
-</ul>
-</div>
-</div><div class="column" style="width:10%;">
-
-</div><div class="column" style="width:45%;">
-<div class="small">
-<p><strong>2. Colleague B / C / …</strong></p>
-<ul>
-<li>Pull changes from <strong><code>GitHub</code></strong></li>
-<li>Initialize <code>renv</code> w/ <strong><code>renv::init(bare = TRUE)</code></strong></li>
-<li>Restore project library from a lockfile w/ <strong><code>renv::restore()</code></strong></li>
-<li>[ Use new packages in code ]</li>
-<li>[ Install new packages w/ <strong><code>renv::install()</code></strong> ]</li>
-<li>Update the lockfile w/ <strong><code>renv::snapshot()</code></strong></li>
-<li>Stage, commit and push changes to <strong><code>GitHub</code></strong></li>
-</ul>
-</div>
-</div></div>
-<p><span class="small"><br></span></p>
-<div class="columns">
-<div class="column" style="width:45%;">
-<div class="small">
-<p><strong>3. Colleague A</strong></p>
-<ul>
-<li>Pull changes from <strong><code>GitHub</code></strong></li>
-<li>Restore project library from a lockfile w/ <strong><code>renv::restore()</code></strong></li>
-<li>[ Use new packages in code ]</li>
-<li>[ Install new packages w/ <strong><code>renv::install()</code></strong> ]</li>
-<li>Update the lockfile w/ <strong><code>renv::snapshot()</code></strong></li>
-<li>Stage, commit and push changes to <strong><code>GitHub</code></strong></li>
-</ul>
-</div>
-</div><div class="column" style="width:10%;">
-
-</div><div class="column" style="width:45%;">
-
-</div></div>
-</section>
-<section id="collaborating-w-renv-3" class="slide level2">
-<h2>Collaborating w/ <code>renv</code></h2>
-<p><i class="fa-solid fa-circle-right" aria-label="circle-right"></i>&nbsp; You just need to share the <strong><code>renv.lock</code></strong> file</p>
-<p><br></p>
-<div class="columns">
-<div class="column" style="width:45%;">
-<div class="small">
-<p><strong>1. Colleague A</strong></p>
-<ul>
-<li>Initialize <code>renv</code> in the project w/ <strong><code>renv::init()</code></strong></li>
-<li>Add <code>.Rprofile</code> &amp; <code>renv/</code> to <strong><code>.gitignore</code></strong></li>
-<li>Install required packages w/ <strong><code>renv::install()</code></strong></li>
-<li>[ Use new packages in code ]</li>
-<li>[ Install new packages w/ <strong><code>renv::install()</code></strong> ]</li>
-<li>Update the lockfile w/ <strong><code>renv::snapshot()</code></strong></li>
-<li>Stage, commit and push changes to <strong><code>GitHub</code></strong></li>
-</ul>
-</div>
-</div><div class="column" style="width:10%;">
-
-</div><div class="column" style="width:45%;">
-<div class="small">
-<p><strong>2. Colleague B / C / …</strong></p>
-<ul>
-<li>Pull changes from <strong><code>GitHub</code></strong></li>
-<li>Initialize <code>renv</code> w/ <strong><code>renv::init(bare = TRUE)</code></strong></li>
-<li>Restore project library from a lockfile w/ <strong><code>renv::restore()</code></strong></li>
-<li>[ Use new packages in code ]</li>
-<li>[ Install new packages w/ <strong><code>renv::install()</code></strong> ]</li>
-<li>Update the lockfile w/ <strong><code>renv::snapshot()</code></strong></li>
-<li>Stage, commit and push changes to <strong><code>GitHub</code></strong></li>
-</ul>
-</div>
-</div></div>
-<p><span class="small"><br></span></p>
-<div class="columns">
-<div class="column" style="width:45%;">
-<div class="small">
-<p><strong>3. Colleague A</strong></p>
-<ul>
-<li>Pull changes from <strong><code>GitHub</code></strong></li>
-<li>Restore project library from a lockfile w/ <strong><code>renv::restore()</code></strong></li>
-<li>[ Use new packages in code ]</li>
-<li>[ Install new packages w/ <strong><code>renv::install()</code></strong> ]</li>
-<li>Update the lockfile w/ <strong><code>renv::snapshot()</code></strong></li>
-<li>Stage, commit and push changes to <strong><code>GitHub</code></strong></li>
-</ul>
-</div>
-</div><div class="column" style="width:10%;">
-
-</div><div class="column" style="width:45%;">
-<div class="small">
-<p><strong>4. Colleague B / C / …</strong></p>
-<ul>
-<li>Pull changes from <strong><code>GitHub</code></strong></li>
-<li>Restore project library from a lockfile w/ <strong><code>renv::restore()</code></strong></li>
-<li>[ Use new packages in code ]</li>
-<li>[ Install new packages w/ <strong><code>renv::install()</code></strong> ]</li>
-<li>Update the lockfile w/ <strong><code>renv::snapshot()</code></strong></li>
-<li>Stage, commit and push changes to <strong><code>GitHub</code></strong></li>
-</ul>
-</div>
-</div></div>
-</section>
-<section id="git-conflicts-on-the-lockfile" class="slide level2">
-<h2><i class="fa-solid fa-triangle-exclamation" aria-label="triangle-exclamation"></i>&nbsp; Git conflicts on the lockfile</h2>
-<p><br> <br></p>
+<section id="collaborative-workflow" class="slide level2">
+<h2>Collaborative workflow</h2>
+<p><span class="vspace-md"></span></p>
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExa2R3M256MXRodHY2cWR2N2pwY3ZlNnpoODN2YzUzcnlueHMxNThpNCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/3o7TKEP6YngkCKFofC/giphy.gif" class="quarto-figure quarto-figure-center"></p>
+<p><img data-src="images/renv-workflow.png" class="quarto-figure quarto-figure-center" style="width:50.0%"></p>
 </figure>
 </div>
 </section>
-<section id="solution-1" class="slide level2">
-<h2>Solution 1</h2>
-<p><i class="fa-solid fa-circle-right" aria-label="circle-right"></i>&nbsp; Define <strong>ONE</strong> person in charge of updating the <strong><code>renv.lock</code></strong> with <strong><code>renv::snapshot()</code></strong></p>
-<p><br></p>
-<div class="columns">
-<div class="column" style="width:45%;">
-<div class="small">
-<p><strong>1. Colleague A (team leader)</strong></p>
-<ul>
-<li>Initialize <code>renv</code> in the project w/ <strong><code>renv::init()</code></strong></li>
-<li>Add <code>.Rprofile</code> &amp; <code>renv/</code> to <strong><code>.gitignore</code></strong></li>
-<li>Install required packages w/ <strong><code>renv::install()</code></strong></li>
-<li>[ Use new packages in code ]</li>
-<li>[ Install new packages w/ <strong><code>renv::install()</code></strong> ]</li>
-<li><strong>Update the lockfile w/ <code>renv::snapshot()</code></strong></li>
-<li>Stage, commit and push changes to <strong><code>GitHub</code></strong></li>
-</ul>
+<section id="conflicts-on-the-lockfile" class="slide level2 size-sm">
+<h2>Conflicts on the lockfile</h2>
+<div class="grid">
+<div class="g-col-6">
+<p><img data-src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExa2R3M256MXRodHY2cWR2N2pwY3ZlNnpoODN2YzUzcnlueHMxNThpNCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/3o7TKEP6YngkCKFofC/giphy.gif"></p>
 </div>
-</div><div class="column" style="width:10%;">
-
-</div><div class="column" style="width:45%;">
-<div class="small">
-<p><strong>2. Colleague B / C / …</strong></p>
-<ul>
-<li>Pull changes from <strong><code>GitHub</code></strong></li>
-<li>Initialize <code>renv</code> w/ <strong><code>renv::init(bare = TRUE)</code></strong></li>
-<li><strong>Restore project library from a lockfile w/ <code>renv::restore()</code></strong></li>
-<li>[ Use new packages in code ]</li>
-<li>[ Install new packages w/ <strong><code>renv::install()</code></strong> ]</li>
-<li><del>Update the lockfile w/ <strong><code>renv::snapshot()</code></strong></del></li>
-<li>Stage, commit and push changes to <strong><code>GitHub</code></strong></li>
-</ul>
+<div class="g-col-6">
+<div style="margin-top: 6em;">
+<p><span class="bg-tip">Git conflicts</span> are likely to occur when two or more collaborators independently update the lockfile using <strong><code>renv::snapshot()</code></strong></p>
 </div>
-</div></div>
-<p><span class="small"><br></span></p>
-<div class="columns">
-<div class="column" style="width:45%;">
-<div class="small">
-<p><strong>3. Colleague A (team leader)</strong></p>
-<ul>
-<li>Pull changes from <strong><code>GitHub</code></strong></li>
-<li><del>Restore project library from a lockfile w/ <strong><code>renv::restore()</code></strong></del></li>
-<li>[ Use new packages in code ]</li>
-<li>[ Install new packages w/ <strong><code>renv::install()</code></strong> ]</li>
-<li><strong>Update the lockfile w/ <code>renv::snapshot()</code></strong></li>
-<li>Stage, commit and push changes to <strong><code>GitHub</code></strong></li>
-</ul>
 </div>
-</div><div class="column" style="width:10%;">
-
-</div><div class="column" style="width:45%;">
-<div class="small">
-<p><strong>4. Colleague B / C / …</strong></p>
-<ul>
-<li>Pull changes from <strong><code>GitHub</code></strong></li>
-<li><strong>Restore project library from a lockfile w/ <code>renv::restore()</code></strong></li>
-<li>[ Use new packages in code ]</li>
-<li>[ Install new packages w/ <strong><code>renv::install()</code></strong> ]</li>
-<li><del>Update the lockfile w/ <strong><code>renv::snapshot()</code></strong></del></li>
-<li>Stage, commit and push changes to <strong><code>GitHub</code></strong></li>
-</ul>
 </div>
-</div></div>
-</section>
-<section id="solution-2" class="slide level2">
-<h2>Solution 2</h2>
-<p><i class="fa-solid fa-circle-right" aria-label="circle-right"></i>&nbsp; Use <strong><code>renv</code></strong> at the <strong>end of the project</strong> to freeze your packages environment</p>
-<p><br></p>
-<div class="columns">
-<div class="column" style="width:45%;">
-<div class="small">
-<p><strong>Team leader</strong></p>
-<ul>
-<li>Initialize <code>renv</code> in the project w/ <strong><code>renv::init()</code></strong></li>
-<li>Add <code>.Rprofile</code> &amp; <code>renv/</code> to <strong><code>.gitignore</code></strong></li>
-<li>Install required packages w/ <strong><code>renv::install()</code></strong></li>
-<li>Update the lockfile w/ <strong><code>renv::snapshot()</code></strong></li>
-<li>Stage, commit and push changes to <strong><code>GitHub</code></strong></li>
-</ul>
-</div>
-</div><div class="column" style="width:10%;">
-
-</div><div class="column" style="width:45%;">
-
-</div></div>
 <div class="fragment">
-<p><br> <br></p>
-<p><i class="fa-solid fa-circle-right" aria-label="circle-right"></i>&nbsp; Alternatively, visit <a href="https://rstudio.github.io/renv/articles/collaborating.html">this page</a></p>
+<p><span class="vspace-sm"></span></p>
+<p><i class="fa-solid fa-circle-info fa-sm" aria-label="circle-info"></i>&nbsp; <strong>One solution:</strong> use <code>renv</code> at the <strong>end of the project</strong> to freeze the package environment</p>
 </div>
 </section>
-<section id="thanks" class="title-slide slide level1 center">
-<h1>Thanks!</h1>
+<section id="resources" class="slide level2 size-sm">
+<h2>Resources</h2>
+<ul>
+<li><code>renv</code> homepage <a href="https://rstudio.github.io/renv/"><i class="fa-solid fa-up-right-from-square fa-xs" aria-label="up-right-from-square"></i></a></li>
+<li><code>renv</code> articles <a href="https://rstudio.github.io/renv/articles/"><i class="fa-solid fa-up-right-from-square fa-xs" aria-label="up-right-from-square"></i></a></li>
+<li>Collaborating with <code>renv</code> <a href="https://rstudio.github.io/renv/articles/collaborating.html"><i class="fa-solid fa-up-right-from-square fa-xs" aria-label="up-right-from-square"></i></a></li>
+</ul>
 
-</section>
+</section></section>
+
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <p><img src="images/logo-affiliation.png" class="slide-logo"></p>
 <div class="footer footer-default">
-<p><i class="fa-brands fa-github" aria-label="github"></i> &nbsp;<a href="https://github.com/rdatatoolbox/course-renv"><code>rdatatoolbox/course-renv</code></a> &nbsp; • &nbsp; <i class="fa-brands fa-creative-commons" aria-label="creative-commons"></i> <i class="fa-brands fa-creative-commons-by" aria-label="creative-commons-by"></i> &nbsp;<a href="https://creativecommons.org/licenses/by/4.0/deed.en"><code>cc-by-4.0</code></a></p>
+<p><i class="fa-brands fa-github" aria-label="github"></i> <a href="https://github.com/rdatatoolbox/course-renv"><code>rdatatoolbox/course-renv</code></a> &nbsp; • &nbsp; <i class="fa-brands fa-creative-commons" aria-label="creative-commons"></i> <i class="fa-brands fa-creative-commons-by" aria-label="creative-commons-by"></i> <a href="https://creativecommons.org/licenses/by/4.0/deed.en"><code>CC BY 4.0</code></a></p>
 </div>
 </div></div>
 
@@ -1346,7 +848,6 @@ Platform: x86_64-redhat-linux-gnu
   <script src="index_files/libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
   <script src="index_files/libs/revealjs/plugin/reveal-menu/menu.js"></script>
   <script src="index_files/libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
-  <script src="index_files/libs/revealjs/plugin/reveal-chalkboard/plugin.js"></script>
   <script src="index_files/libs/revealjs/plugin/quarto-support/support.js"></script>
   
 
@@ -1368,9 +869,8 @@ Platform: x86_64-redhat-linux-gnu
 'autoAnimateDuration': 1,
 'autoAnimateUnmatched': true,
 'jumpToSlide': true,
-'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleChalkboard(event)\"><kbd>b</kbd> Toggle Chalkboard</a></li>\n<li class=\"slide-tool-item\" data-item=\"6\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleNotesCanvas(event)\"><kbd>c</kbd> Toggle Notes Canvas</a></li>\n<li class=\"slide-tool-item\" data-item=\"7\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.downloadDrawings(event)\"><kbd>d</kbd> Download Drawings</a></li>\n<li class=\"slide-tool-item\" data-item=\"8\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
-'chalkboard': {"buttons":true},
-'smaller': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"\u003ci class=\"fas fa-gear\">\u003c/i>","content":"\u003cul class=\"slide-menu-items\">\n\u003cli class=\"slide-tool-item active\" data-item=\"0\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\">\u003ckbd>f\u003c/kbd> Fullscreen\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"1\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\">\u003ckbd>s\u003c/kbd> Speaker View\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"2\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\">\u003ckbd>o\u003c/kbd> Slide Overview\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"3\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\">\u003ckbd>e\u003c/kbd> PDF Export Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"4\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\">\u003ckbd>r\u003c/kbd> Scroll View Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"5\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\">\u003ckbd>?\u003c/kbd> Keyboard Help\u003c/a>\u003c/li>\n\u003c/ul>"}],"openButton":true,"openButtonLabel":"Slide menu"},
+'smaller': false,
  
         // Display controls in the bottom right corner
         controls: false,
@@ -1387,10 +887,10 @@ Platform: x86_64-redhat-linux-gnu
         controlsBackArrows: 'faded',
 
         // Display a presentation progress bar
-        progress: true,
+        progress: false,
 
         // Display the page number of the current slide
-        slideNumber: false,
+        slideNumber: 'c/t',
 
         // 'all', 'print', or 'speaker'
         showSlideNumber: 'all',
@@ -1406,7 +906,7 @@ Platform: x86_64-redhat-linux-gnu
         respondToHashChanges: true,
 
         // Push each slide change to the browser history
-        history: true,
+        history: false,
 
         // Enable keyboard shortcuts for navigation
         keyboard: true,
@@ -1540,7 +1040,7 @@ Platform: x86_64-redhat-linux-gnu
         },
 
         // reveal.js plugins
-        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, RevealChalkboard, QuartoSupport,
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
 
           RevealMath,
           RevealNotes,
@@ -1549,44 +1049,6 @@ Platform: x86_64-redhat-linux-gnu
         ]
       });
     </script>
-    
-    <script>
-      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
-      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
-      // slide changes (different for each slide format).
-      (function () {
-        // dispatch for htmlwidgets
-        function fireSlideEnter() {
-          const event = window.document.createEvent("Event");
-          event.initEvent("slideenter", true, true);
-          window.document.dispatchEvent(event);
-        }
-
-        function fireSlideChanged(previousSlide, currentSlide) {
-          fireSlideEnter();
-
-          // dispatch for shiny
-          if (window.jQuery) {
-            if (previousSlide) {
-              window.jQuery(previousSlide).trigger("hidden");
-            }
-            if (currentSlide) {
-              window.jQuery(currentSlide).trigger("shown");
-            }
-          }
-        }
-
-        // hookup for slidy
-        if (window.w3c_slidy) {
-          window.w3c_slidy.add_observer(function (slide_num) {
-            // slide_num starts at position 1
-            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
-          });
-        }
-
-      })();
-    </script>
-
     <script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
@@ -1658,11 +1120,30 @@ Platform: x86_64-redhat-linux-gnu
           var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
           var mailtoRegex = new RegExp(/^mailto:/);
             var filterRegex = new RegExp('/' + window.location.host + '/');
+          const newWindowLabel = "(opens in a new tab)";
+          const newWindowNoteId = "quarto-ext-newwindow-label";
+          // Links reference one hidden label through aria-describedby, so the
+          // announcement never changes their accessible name.
+          var describeNewWindow = (link) => {
+            if (!window.document.getElementById(newWindowNoteId)) {
+              var newWindowNote = window.document.createElement("span");
+              newWindowNote.id = newWindowNoteId;
+              newWindowNote.hidden = true;
+              newWindowNote.textContent = newWindowLabel;
+              window.document.body.appendChild(newWindowNote);
+            }
+            var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+            if (!describedBy.includes(newWindowNoteId)) {
+              describedBy.push(newWindowNoteId);
+              link.setAttribute("aria-describedby", describedBy.join(" "));
+            }
+          }
           var isInternal = (href) => {
               return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
           }
           // Inspect non-navigation links and adorn them if external
-         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          window.quartoDecorateExternalLinks = function (root) {
+         var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
           for (var i=0; i<links.length; i++) {
             const link = links[i];
             if (!isInternal(link.href)) {
@@ -1671,8 +1152,75 @@ Platform: x86_64-redhat-linux-gnu
               if (link.dataset.originalHref !== undefined) {
                 link.href = link.dataset.originalHref;
               }
+                // target, if specified
+                link.setAttribute("target", "_blank");
+                if (link.getAttribute("rel") === null) {
+                  link.setAttribute("rel", "noopener");
+                }
+                describeNewWindow(link);
+              if (!link.classList.contains('no-external-icon')) {
+              }
             }
           }
+          };
+          window.quartoDecorateExternalLinks(window.document);
+        // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+        // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+        const hideOnEscAndFocusOut = {
+          name: 'hideOnEscAndFocusOut',
+          defaultValue: true,
+          fn(instance) {
+            const dismiss = () => {
+              // A show scheduled by the trigger delay would otherwise reopen it
+              instance.clearDelayTimeouts();
+              instance.hide();
+            };
+            const onKeyDown = (event) => {
+              if (event.key !== 'Escape') {
+                return;
+              }
+              // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+              // except an open reveal.js slide menu, which Esc should close too.
+              // The menu handles keys only when its keyboard option is on.
+              const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+                window.Reveal.getConfig().menu?.keyboard !== false;
+              if (!menuHandlesEsc) {
+                event.stopPropagation();
+              }
+              if (instance.popper.contains(window.document.activeElement)) {
+                // Disabled while refocusing so the focus trigger does not reopen it
+                instance.disable();
+                instance.reference.focus();
+                instance.enable();
+              }
+              dismiss();
+            };
+            const onFocusOut = (event) => {
+              const target = event.relatedTarget;
+              if (target && !instance.reference.contains(target) &&
+                  !instance.popper.contains(target)) {
+                dismiss();
+              }
+            };
+            // On the trigger too: a click trigger (code-annotations: select) has no
+            // blur handling. Attached for the instance's lifetime so leaving the
+            // trigger also cancels a show still pending on the trigger delay.
+            instance.reference.addEventListener('focusout', onFocusOut);
+            return {
+              onShow() {
+                window.document.addEventListener('keydown', onKeyDown, true);
+                instance.popper.addEventListener('focusout', onFocusOut);
+              },
+              onHide() {
+                window.document.removeEventListener('keydown', onKeyDown, true);
+                instance.popper.removeEventListener('focusout', onFocusOut);
+              },
+              onDestroy() {
+                instance.reference.removeEventListener('focusout', onFocusOut);
+              },
+            };
+          },
+        };
         function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
           const config = {
             allowHTML: true,
@@ -1686,6 +1234,7 @@ Platform: x86_64-redhat-linux-gnu
             interactiveBorder: 10,
             theme: 'light-border',
             placement: 'bottom-start',
+            plugins: [hideOnEscAndFocusOut],
           };
           if (contentFn) {
             config.content = contentFn;
