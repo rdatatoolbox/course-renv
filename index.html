@@ -307,7 +307,7 @@
 </div>
 <div class="fragment">
 <p><span class="vspace-sm"></span></p>
-<p><i class="fa-solid fa-circle-question fa-sm" aria-label="circle-question"></i>&nbsp; But what about the <strong>computational environment</strong>? More specifically:</p>
+<p><i class="fa-solid fa-circle-question fa-sm" aria-label="circle-question"></i>&nbsp; But what about the <strong>computational environment</strong>? And more specifically:</p>
 <p><span class="vspace-sm"></span></p>
 <div class="width-75 center text-center box-shadow" style="padding-bottom: 0.5em;">
 <p>Are my <i class="fa-brands fa-r-project fa-sm" aria-label="r-project"></i> <strong>package dependencies</strong> reproducible?</p>
@@ -534,6 +534,20 @@
 </div>
 </div>
 <aside><ol class="aside-footnotes"><li id="fn1"><p>You can also enable automatic <code>renv</code> initialization when creating a new project in Positron or RStudio.</p></li></ol></aside></section>
+<section id="renv-and-the-description-file" class="slide level2 size-sm">
+<h2>renv and the DESCRIPTION file</h2>
+<p>If you initialize <code>renv</code> in a project containing a <strong>DESCRIPTION</strong> file, you should see the following message:</p>
+<p><span class="vspace-sm"></span></p>
+<div class="width-66 box-shadow">
+<pre><code>This project contains a DESCRIPTION file.
+Which files should renv use for dependency discovery in this project? 
+
+1: Use only the DESCRIPTION file. (explicit mode)
+2: Use all files in this project. (implicit mode)</code></pre>
+</div>
+<p><span class="vspace-sm"></span></p>
+<p><i class="fa-solid fa-circle-info fa-sm" aria-label="circle-info"></i>&nbsp; Select the <strong>explicit mode</strong> and keep your <strong>DESCRIPTION</strong> file updated!</p>
+</section>
 <section id="what-did-renv-create" class="slide level2 size-sm">
 <h2>What did renv create?</h2>
 <p>Additional files have been created by <code>renv</code></p>
@@ -545,7 +559,6 @@
 ├── renv/
 │   ├── .gitignore
 │   ├── activate.R
-│   ├── library/
 │   └── settings.dcf
 │
 └── renv.lock</code></pre>
@@ -553,7 +566,7 @@
 <p><span class="vspace-sm"></span></p>
 <ul>
 <li><strong><code>.Rprofile</code></strong>: automatically activate <code>renv</code> when starting the session</li>
-<li><strong><code>renv/</code></strong>: contains project-specific <strong>R package library</strong> and <code>renv</code> settings</li>
+<li><strong><code>renv/</code></strong>: contains the activation script and <code>renv</code> settings</li>
 <li><strong><code>renv.lock</code></strong>: record of package versions and sources - a.k.a the <strong>lockfile</strong></li>
 </ul>
 </section>
@@ -569,33 +582,33 @@
 <li>Package source (e.g.&nbsp;repository)</li>
 </ul>
 </div>
-<div class="g-col-6 size-sm fragment">
+<div class="g-col-6 size-sm">
 <div style="margin-top: 1.3em;">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource json number-lines code-with-copy"><code class="sourceCode json"><span id="cb7-1"><a href="" aria-label="1"></a><span class="fu">{</span></span>
-<span id="cb7-2"><a href="" aria-label="2"></a>  <span class="dt">"R"</span><span class="fu">:</span> <span class="fu">{</span></span>
-<span id="cb7-3"><a href="" aria-label="3"></a>    <span class="dt">"Version"</span><span class="fu">:</span> <span class="st">"4.6.2"</span><span class="fu">,</span></span>
-<span id="cb7-4"><a href="" aria-label="4"></a>    <span class="dt">"Repositories"</span><span class="fu">:</span> <span class="ot">[</span></span>
-<span id="cb7-5"><a href="" aria-label="5"></a>      <span class="fu">{</span></span>
-<span id="cb7-6"><a href="" aria-label="6"></a>        <span class="dt">"Name"</span><span class="fu">:</span> <span class="st">"CRAN"</span><span class="fu">,</span></span>
-<span id="cb7-7"><a href="" aria-label="7"></a>        <span class="dt">"URL"</span><span class="fu">:</span> <span class="st">"https://cloud.r-project.org"</span></span>
-<span id="cb7-8"><a href="" aria-label="8"></a>      <span class="fu">}</span></span>
-<span id="cb7-9"><a href="" aria-label="9"></a>    <span class="ot">]</span></span>
-<span id="cb7-10"><a href="" aria-label="10"></a>  <span class="fu">},</span></span>
-<span id="cb7-11"><a href="" aria-label="11"></a>  <span class="dt">"Packages"</span><span class="fu">:</span> <span class="fu">{</span></span>
-<span id="cb7-12"><a href="" aria-label="12"></a>    <span class="dt">"renv"</span><span class="fu">:</span> <span class="fu">{</span></span>
-<span id="cb7-13"><a href="" aria-label="13"></a>      <span class="dt">"Package"</span><span class="fu">:</span> <span class="st">"renv"</span><span class="fu">,</span></span>
-<span id="cb7-14"><a href="" aria-label="14"></a>      <span class="dt">"Version"</span><span class="fu">:</span> <span class="st">"1.3.1"</span><span class="fu">,</span></span>
-<span id="cb7-15"><a href="" aria-label="15"></a>      <span class="dt">"Source"</span><span class="fu">:</span> <span class="st">"Repository"</span><span class="fu">,</span></span>
-<span id="cb7-16"><a href="" aria-label="16"></a>      <span class="er">...</span></span>
-<span id="cb7-17"><a href="" aria-label="17"></a>      <span class="dt">"Imports"</span><span class="fu">:</span> <span class="ot">[</span></span>
-<span id="cb7-18"><a href="" aria-label="18"></a>        <span class="st">"utils"</span></span>
-<span id="cb7-19"><a href="" aria-label="19"></a>      <span class="ot">]</span><span class="fu">,</span></span>
-<span id="cb7-20"><a href="" aria-label="20"></a>      <span class="er">...</span></span>
-<span id="cb7-21"><a href="" aria-label="21"></a>      <span class="dt">"Repository"</span><span class="fu">:</span> <span class="st">"CRAN"</span></span>
-<span id="cb7-22"><a href="" aria-label="22"></a>    <span class="fu">},</span></span>
-<span id="cb7-23"><a href="" aria-label="23"></a>    <span class="er">...</span></span>
-<span id="cb7-24"><a href="" aria-label="24"></a>  <span class="fu">}</span></span>
-<span id="cb7-25"><a href="" aria-label="25"></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource json number-lines code-with-copy"><code class="sourceCode json"><span id="cb8-1"><a href="" aria-label="1"></a><span class="fu">{</span></span>
+<span id="cb8-2"><a href="" aria-label="2"></a>  <span class="dt">"R"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb8-3"><a href="" aria-label="3"></a>    <span class="dt">"Version"</span><span class="fu">:</span> <span class="st">"4.6.2"</span><span class="fu">,</span></span>
+<span id="cb8-4"><a href="" aria-label="4"></a>    <span class="dt">"Repositories"</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb8-5"><a href="" aria-label="5"></a>      <span class="fu">{</span></span>
+<span id="cb8-6"><a href="" aria-label="6"></a>        <span class="dt">"Name"</span><span class="fu">:</span> <span class="st">"CRAN"</span><span class="fu">,</span></span>
+<span id="cb8-7"><a href="" aria-label="7"></a>        <span class="dt">"URL"</span><span class="fu">:</span> <span class="st">"https://cloud.r-project.org"</span></span>
+<span id="cb8-8"><a href="" aria-label="8"></a>      <span class="fu">}</span></span>
+<span id="cb8-9"><a href="" aria-label="9"></a>    <span class="ot">]</span></span>
+<span id="cb8-10"><a href="" aria-label="10"></a>  <span class="fu">},</span></span>
+<span id="cb8-11"><a href="" aria-label="11"></a>  <span class="dt">"Packages"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb8-12"><a href="" aria-label="12"></a>    <span class="dt">"renv"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb8-13"><a href="" aria-label="13"></a>      <span class="dt">"Package"</span><span class="fu">:</span> <span class="st">"renv"</span><span class="fu">,</span></span>
+<span id="cb8-14"><a href="" aria-label="14"></a>      <span class="dt">"Version"</span><span class="fu">:</span> <span class="st">"1.3.1"</span><span class="fu">,</span></span>
+<span id="cb8-15"><a href="" aria-label="15"></a>      <span class="dt">"Source"</span><span class="fu">:</span> <span class="st">"Repository"</span><span class="fu">,</span></span>
+<span id="cb8-16"><a href="" aria-label="16"></a>      <span class="er">...</span></span>
+<span id="cb8-17"><a href="" aria-label="17"></a>      <span class="dt">"Imports"</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb8-18"><a href="" aria-label="18"></a>        <span class="st">"utils"</span></span>
+<span id="cb8-19"><a href="" aria-label="19"></a>      <span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb8-20"><a href="" aria-label="20"></a>      <span class="er">...</span></span>
+<span id="cb8-21"><a href="" aria-label="21"></a>      <span class="dt">"Repository"</span><span class="fu">:</span> <span class="st">"CRAN"</span></span>
+<span id="cb8-22"><a href="" aria-label="22"></a>    <span class="fu">},</span></span>
+<span id="cb8-23"><a href="" aria-label="23"></a>    <span class="er">...</span></span>
+<span id="cb8-24"><a href="" aria-label="24"></a>  <span class="fu">}</span></span>
+<span id="cb8-25"><a href="" aria-label="25"></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
@@ -640,24 +653,13 @@
 <div class="grid g-gap-4">
 <div class="g-col-6 fragment">
 <div class="size-sm">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="" aria-label="1"></a>renv<span class="sc">::</span><span class="fu">status</span>()</span>
-<span id="cb8-2"><a href="" aria-label="2"></a></span>
-<span id="cb8-3"><a href="" aria-label="3"></a><span class="co"># The following package(s) are used in this project,</span></span>
-<span id="cb8-4"><a href="" aria-label="4"></a><span class="co"># but are not installed:</span></span>
-<span id="cb8-5"><a href="" aria-label="5"></a><span class="co">#</span></span>
-<span id="cb8-6"><a href="" aria-label="6"></a><span class="co"># - fs</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Package <strong>used</strong> but <strong>not installed</strong> in the project library</p>
-</div>
-</div>
-<div class="g-col-6 fragment">
-<div class="size-sm">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="" aria-label="1"></a>renv<span class="sc">::</span><span class="fu">status</span>()</span>
 <span id="cb9-2"><a href="" aria-label="2"></a></span>
-<span id="cb9-3"><a href="" aria-label="3"></a><span class="co"># The following package(s) are in an inconsistent state:</span></span>
-<span id="cb9-4"><a href="" aria-label="4"></a><span class="co"># </span></span>
-<span id="cb9-5"><a href="" aria-label="5"></a><span class="co"># package   installed   recorded   used</span></span>
-<span id="cb9-6"><a href="" aria-label="6"></a><span class="co"># fs        y           n          y </span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Package <strong>used</strong> and <strong>installed</strong> but <strong>not recorded</strong> in the lockfile</p>
+<span id="cb9-3"><a href="" aria-label="3"></a><span class="co"># The following package(s) are used in this project,</span></span>
+<span id="cb9-4"><a href="" aria-label="4"></a><span class="co"># but are not installed:</span></span>
+<span id="cb9-5"><a href="" aria-label="5"></a><span class="co">#</span></span>
+<span id="cb9-6"><a href="" aria-label="6"></a><span class="co"># - fs</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Package <strong>used</strong> but <strong>not installed</strong> in the project library</p>
 </div>
 </div>
 <div class="g-col-6 fragment">
@@ -667,29 +669,39 @@
 <span id="cb10-3"><a href="" aria-label="3"></a><span class="co"># The following package(s) are in an inconsistent state:</span></span>
 <span id="cb10-4"><a href="" aria-label="4"></a><span class="co"># </span></span>
 <span id="cb10-5"><a href="" aria-label="5"></a><span class="co"># package   installed   recorded   used</span></span>
-<span id="cb10-6"><a href="" aria-label="6"></a><span class="co"># fs        y           y          n </span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Package <strong>not used</strong> but <strong>recorded</strong> in the lockfile</p>
+<span id="cb10-6"><a href="" aria-label="6"></a><span class="co"># fs        y           n          y </span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Package <strong>used</strong> and <strong>installed</strong> but <strong>not recorded</strong> in the lockfile</p>
 </div>
 </div>
 <div class="g-col-6 fragment">
 <div class="size-sm">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="" aria-label="1"></a>renv<span class="sc">::</span><span class="fu">status</span>()</span>
 <span id="cb11-2"><a href="" aria-label="2"></a></span>
-<span id="cb11-3"><a href="" aria-label="3"></a><span class="co"># No issues found -- the project is in a consistent</span></span>
-<span id="cb11-4"><a href="" aria-label="4"></a><span class="co"># state. </span></span>
-<span id="cb11-5"><a href="" aria-label="5"></a><span class="co">#</span></span>
-<span id="cb11-6"><a href="" aria-label="6"></a><span class="co">#</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb11-3"><a href="" aria-label="3"></a><span class="co"># The following package(s) are in an inconsistent state:</span></span>
+<span id="cb11-4"><a href="" aria-label="4"></a><span class="co"># </span></span>
+<span id="cb11-5"><a href="" aria-label="5"></a><span class="co"># package   installed   recorded   used</span></span>
+<span id="cb11-6"><a href="" aria-label="6"></a><span class="co"># fs        y           y          n </span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Package <strong>not used</strong> but <strong>recorded</strong> in the lockfile</p>
+</div>
+</div>
+<div class="g-col-6 fragment">
+<div class="size-sm">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="" aria-label="1"></a>renv<span class="sc">::</span><span class="fu">status</span>()</span>
+<span id="cb12-2"><a href="" aria-label="2"></a></span>
+<span id="cb12-3"><a href="" aria-label="3"></a><span class="co"># No issues found -- the project is in a consistent</span></span>
+<span id="cb12-4"><a href="" aria-label="4"></a><span class="co"># state. </span></span>
+<span id="cb12-5"><a href="" aria-label="5"></a><span class="co">#</span></span>
+<span id="cb12-6"><a href="" aria-label="6"></a><span class="co">#</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Nothing to do <i class="fa-solid fa-champagne-glasses" aria-label="champagne-glasses"></i></p>
 </div>
 </div>
 </div>
 </section>
-<section id="installing-packages" class="slide level2 size-sm">
+<section id="installing-packages" class="slide level2 size-sm scrollable">
 <h2>Installing packages</h2>
 <p>Use the <strong><code>renv::install()</code></strong> function to install packages in your project library</p>
-<div class="fragment">
 <p><span class="vspace-sm"></span></p>
-<div class="grid">
+<div class="grid fragment">
 <div class="g-col-6">
 <p>You can install:</p>
 <ul>
@@ -700,41 +712,40 @@
 </div>
 <div class="g-col-6">
 <div style="margin-top: 1em;">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="" aria-label="1"></a><span class="co"># Install the latest version from CRAN ----</span></span>
-<span id="cb12-2"><a href="" aria-label="2"></a>renv<span class="sc">::</span><span class="fu">install</span>(<span class="st">"fs"</span>)</span>
-<span id="cb12-3"><a href="" aria-label="3"></a></span>
-<span id="cb12-4"><a href="" aria-label="4"></a><span class="co"># Install a specific version ----</span></span>
-<span id="cb12-5"><a href="" aria-label="5"></a>renv<span class="sc">::</span><span class="fu">install</span>(<span class="st">"fs@1.6.0"</span>)</span>
-<span id="cb12-6"><a href="" aria-label="6"></a></span>
-<span id="cb12-7"><a href="" aria-label="7"></a><span class="co"># Install the development version from GitHub ----</span></span>
-<span id="cb12-8"><a href="" aria-label="8"></a>renv<span class="sc">::</span><span class="fu">install</span>(<span class="st">"r-lib/fs"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="" aria-label="1"></a><span class="co"># Install the latest version from CRAN ----</span></span>
+<span id="cb13-2"><a href="" aria-label="2"></a>renv<span class="sc">::</span><span class="fu">install</span>(<span class="st">"fs"</span>)</span>
+<span id="cb13-3"><a href="" aria-label="3"></a></span>
+<span id="cb13-4"><a href="" aria-label="4"></a><span class="co"># Install a specific version ----</span></span>
+<span id="cb13-5"><a href="" aria-label="5"></a>renv<span class="sc">::</span><span class="fu">install</span>(<span class="st">"fs@1.6.0"</span>)</span>
+<span id="cb13-6"><a href="" aria-label="6"></a></span>
+<span id="cb13-7"><a href="" aria-label="7"></a><span class="co"># Install the development version from GitHub ----</span></span>
+<span id="cb13-8"><a href="" aria-label="8"></a>renv<span class="sc">::</span><span class="fu">install</span>(<span class="st">"r-lib/fs"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
-</div>
-<div class="fragment">
 <p><span class="vspace-sm"></span></p>
-<p>You can also install <strong>all required packages</strong> (automatically detected by <code>renv</code>) in one command:</p>
+<div class="fragment">
+<p>You can also install <strong>all required packages</strong><sup>1</sup> (automatically detected by <code>renv</code>) in one command:</p>
 <div class="width-66">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="" aria-label="1"></a><span class="co"># Install (latest versions of) all required packages ----</span></span>
-<span id="cb13-2"><a href="" aria-label="2"></a>renv<span class="sc">::</span><span class="fu">install</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="" aria-label="1"></a><span class="co"># Install (latest versions of) all required packages ----</span></span>
+<span id="cb14-2"><a href="" aria-label="2"></a>renv<span class="sc">::</span><span class="fu">install</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
-</section>
+<aside><ol class="aside-footnotes"><li id="fn2"><p><code>renv</code> screens all <code>.R</code>, <code>.Rmd</code> and <code>.qmd</code> to detect required packages. Alternatively <code>renv</code> can extract required packages from the <strong>DESCRIPTION</strong> file.</p></li></ol></aside></section>
 <section id="updating-the-lockfile" class="slide level2 size-sm">
 <h2>Updating the lockfile</h2>
 <p>Use the <strong><code>renv::snapshot()</code></strong> function to update the lockfile (package metadata).</p>
 <p><span class="vspace-sm"></span></p>
 <div class="fragment">
 <div class="width-66">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="" aria-label="1"></a><span class="co"># Update the lockfile ----</span></span>
-<span id="cb14-2"><a href="" aria-label="2"></a>renv<span class="sc">::</span><span class="fu">snapshot</span>()</span>
-<span id="cb14-3"><a href="" aria-label="3"></a></span>
-<span id="cb14-4"><a href="" aria-label="4"></a><span class="co"># The following package(s) will be updated in the lockfile:</span></span>
-<span id="cb14-5"><a href="" aria-label="5"></a><span class="co"># </span></span>
-<span id="cb14-6"><a href="" aria-label="6"></a><span class="co"># # CRAN ----------------------------------------------------</span></span>
-<span id="cb14-7"><a href="" aria-label="7"></a><span class="co"># - fs    [2.1.0 -&gt; *]</span></span>
-<span id="cb14-8"><a href="" aria-label="8"></a><span class="co"># - cli   [* -&gt; 3.6.6]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="" aria-label="1"></a><span class="co"># Update the lockfile ----</span></span>
+<span id="cb15-2"><a href="" aria-label="2"></a>renv<span class="sc">::</span><span class="fu">snapshot</span>()</span>
+<span id="cb15-3"><a href="" aria-label="3"></a></span>
+<span id="cb15-4"><a href="" aria-label="4"></a><span class="co"># The following package(s) will be updated in the lockfile:</span></span>
+<span id="cb15-5"><a href="" aria-label="5"></a><span class="co"># </span></span>
+<span id="cb15-6"><a href="" aria-label="6"></a><span class="co"># # CRAN ----------------------------------------------------</span></span>
+<span id="cb15-7"><a href="" aria-label="7"></a><span class="co"># - fs    [2.1.0 -&gt; *]</span></span>
+<span id="cb15-8"><a href="" aria-label="8"></a><span class="co"># - cli   [* -&gt; 3.6.6]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><span class="vspace-sm"></span></p>
 <ul>
@@ -760,10 +771,7 @@
 <p><strong>Important</strong></p>
 </div>
 <div class="callout-content">
-<ul>
-<li>Identify <strong>one user</strong> who will explicitly run <strong><code>renv::init()</code></strong> to initialize <code>renv</code> in the project</li>
-<li>Check that the <code>renv/.gitignore</code> file contains the <strong><code>library/</code></strong> entry</li>
-</ul>
+<p>Identify <strong>one user</strong> who will explicitly run <strong><code>renv::init()</code></strong> to initialize <code>renv</code> in the project</p>
 </div>
 </div>
 </div>
@@ -797,7 +805,7 @@
 <p><span class="size-sm">For more information <a href="https://rstudio.github.io/renv/articles/collaborating.html"><i class="fa-solid fa-up-right-from-square fa-xs" aria-label="up-right-from-square"></i></a></span></p>
 </div>
 </section>
-<section id="collaborative-workflow" class="slide level2">
+<section id="collaborative-workflow" class="slide level2 size-sm">
 <h2>Collaborative workflow</h2>
 <p><span class="vspace-md"></span></p>
 <div class="quarto-figure quarto-figure-center">
