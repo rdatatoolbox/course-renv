@@ -59,7 +59,7 @@ These practices aim to make your **code** and **data** more reproducible.
 []{.vspace-sm}
 
 {{< fa circle-question size=sm >}}&nbsp; But what about the 
-**computational environment**? More specifically: 
+**computational environment**? And more specifically: 
 
 []{.vspace-sm}
 
@@ -284,6 +284,30 @@ R version 4.6.2 (2026-10-29) -- "Diversified Portfolio"
 
 [^init]: You can also enable automatic `renv` initialization when creating a new project in Positron or RStudio.
 
+## renv and the DESCRIPTION file {.size-sm}
+
+If you initialize `renv` in a project containing a **DESCRIPTION** file, 
+you should see the following message:
+
+[]{.vspace-sm}
+
+::: {.width-66 .box-shadow}
+
+```
+This project contains a DESCRIPTION file.
+Which files should renv use for dependency discovery in this project? 
+
+1: Use only the DESCRIPTION file. (explicit mode)
+2: Use all files in this project. (implicit mode)
+```
+:::
+
+[]{.vspace-sm}
+
+{{< fa circle-info size=sm >}}&nbsp;
+Select the **explicit mode** and keep your **DESCRIPTION** file updated!
+
+
 ## What did renv create? {.size-sm}
 
 Additional files have been created by `renv`
@@ -298,7 +322,6 @@ Additional files have been created by `renv`
 ├── renv/
 │   ├── .gitignore
 │   ├── activate.R
-│   ├── library/
 │   └── settings.dcf
 │
 └── renv.lock
@@ -308,7 +331,7 @@ Additional files have been created by `renv`
 []{.vspace-sm}
 
 - **`.Rprofile`**: automatically activate `renv` when starting the session
-- **`renv/`**: contains project-specific **R package library** and `renv` settings
+- **`renv/`**: contains the activation script and `renv` settings
 - **`renv.lock`**: record of package versions and sources - a.k.a the **lockfile**
 
 
@@ -327,7 +350,7 @@ Including:
 - Package source (e.g. repository)
 :::
 
-::: {.g-col-6 .size-sm .fragment}
+::: {.g-col-6 .size-sm}
 
 ::: {style="margin-top: 1.3em;"}
 ```{.json}
@@ -494,12 +517,11 @@ Nothing to do {{< fa champagne-glasses >}}
 
 Use the **`renv::install()`** function to install packages in your project library
 
-. . .
 
 []{.vspace-sm}
 
 
-::: {.grid}
+::: {.grid .fragment}
 
 ::: {.g-col-6}
 You can install:
@@ -528,17 +550,21 @@ renv::install("r-lib/fs")
 :::
 :::
 
-. . .
 
 []{.vspace-sm}
 
-You can also install **all required packages** (automatically detected by `renv`) in one command:
+::: {.fragment}
+You can also install **all required packages**[^pkg] (automatically detected by `renv`) in one command:
 
 ::: {.width-66}
 ```{.r}
 # Install (latest versions of) all required packages ----
 renv::install()
 ```
+:::
+
+[^pkg]: `renv` screens all `.R`, `.Rmd` and `.qmd` to detect required packages.
+Alternatively `renv` can extract required packages from the **DESCRIPTION** file.
 :::
 
 
@@ -578,8 +604,7 @@ renv::snapshot()
 
 ::: {.callout-important}
 
-- Identify **one user** who will explicitly run **`renv::init()`** to initialize `renv` in the project
-- Check that the `renv/.gitignore` file contains the **`library/`** entry
+Identify **one user** who will explicitly run **`renv::init()`** to initialize `renv` in the project
 :::
 :::
 
@@ -609,7 +634,7 @@ restore the project library locally if the lockfile has changed.
 [For more information [{{< fa up-right-from-square size=xs >}}](https://rstudio.github.io/renv/articles/collaborating.html)]{.size-sm}
 
 
-## Collaborative workflow
+## Collaborative workflow {.size-sm}
 
 []{.vspace-md}
 
